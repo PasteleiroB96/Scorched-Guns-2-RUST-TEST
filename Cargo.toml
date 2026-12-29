@@ -1,0 +1,16 @@
+[package]
+name = "scguns"
+version = "1.0.1"
+edition = "2021"
+publish = true
+
+[dependencies]
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
+
+# Lean release profile: smaller binary. The mod does not need it: if the build fails or Horizon compiles with
+# another profile, these lines can be removed with no effect in game.
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
