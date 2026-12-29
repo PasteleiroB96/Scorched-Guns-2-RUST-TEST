@@ -304,14 +304,30 @@ fn gun_for(host: &dyn Host, stack: &ItemStack) -> Option<Arc<Gun>> {
         .cloned()
 }
 
+// Client items already resolved (item key and gun id), so the lookup is not redone on every frame.
+// Emptied when the animation files reload and when the world closes.
+static CLIENT_ITEMS: Mutex<Vec<(ItemKey, String)>> = Mutex::new(Vec::new());
+
+pub fn forget_client_items() {
+    CLIENT_ITEMS.guard().clear();
+}
+
 // Gun id of an item (client): one of the guns the animations know.
 pub fn gun_id(host: &dyn Host, stack: &ItemStack) -> Option<String> {
-    animation::find_gun(|id| {
-        Identifier::parse(id)
-            .ok()
-            .and_then(|key| host.item_key(&key))
-            == Some(stack.item())
-    })
+    let mut items = CLIENT_ITEMS.guard();
+    if items.is_empty() {
+        *items = animation::gun_ids()
+            .into_iter()
+            .filter_map(|id| {
+                let key = Identifier::parse(&id).ok().and_then(|name| host.item_key(&name))?;
+                Some((key, id))
+            })
+            .collect();
+    }
+    items
+        .iter()
+        .find(|(item, _)| *item == stack.item())
+        .map(|(_, id)| id.clone())
 }
 
 // Id of the gun the player holds in the main hand (client), if it is a known one.
@@ -841,6 +857,10 @@ pub fn attack_key(
 // Reload key, checked every client tick. The key press is always consumed (with no screen
 // open), and only becomes a server request with one of our guns in hand.
 pub fn client_tick(host: &mut dyn ClientHost) {
+    if host.local_player().is_none() {
+        clear_client();
+        return;
+    }
     animation::tick();
     track_eye(host);
     bullets::client_tick(host);
@@ -1462,6 +1482,26 @@ pub fn clear_world() {
     quirks::clear();
     ammo::clear();
     headshot::clear();
+}
+
+// Client side of the same, while there is no local player.
+fn clear_client() {
+    *RECOIL.guard() = Recoil {
+        rise: 0.0,
+        side: 0.0,
+        recover: 0.0,
+        hold: 0,
+    };
+    *PENDING_RELOAD.guard() = None;
+    *PENDING_SHOT.guard() = None;
+    *LAST_HELD.guard() = None;
+    PREDICTED.store(0, AtomicOrdering::Relaxed);
+    NEXT_SHOT.store(0, AtomicOrdering::Relaxed);
+    forget_client_items();
+    hud::clear();
+    bullets::clear();
+    effects::clear();
+    animation::stop_all();
 }
 
 // Server tick: each bullet flies its stretch.

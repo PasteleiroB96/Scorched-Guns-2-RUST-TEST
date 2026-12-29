@@ -177,6 +177,13 @@ pub fn play(host: &mut dyn ClientHost, cue: &Cue) {
     }
 }
 
+// Drops the sounds and rings still waiting or following someone (no world on the client).
+pub fn clear() {
+    PLAYING.guard().clear();
+    CUES.guard().clear();
+    RINGS.guard().clear();
+}
+
 pub fn client_tick(host: &mut dyn ClientHost, particle_key: impl Fn(&str) -> Option<ParticleKey>) {
     let mut playing = std::mem::take(&mut *PLAYING.guard());
     playing.retain_mut(|entry| {

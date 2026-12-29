@@ -334,3 +334,9 @@ pub fn hit_box(from: [f64; 3], to: [f64; 3], corners: [[f64; 3]; 2]) -> Option<f
     }
     (enter <= exit).then_some(enter)
 }
+
+// Removes tracers and bullet holes (no world on the client).
+pub fn clear() {
+    TRACERS.guard().clear();
+    HOLES.guard().clear();
+}

@@ -273,6 +273,13 @@ static AIM_STATE: Mutex<AimState> = Mutex::new(AimState {
 // Client ticks, to time the animations.
 static TICKS: AtomicU32 = AtomicU32::new(0);
 
+// Stops every running clip, kick and flash (no world on the client). The loaded files stay.
+pub fn stop_all() {
+    *CLIP_PLAY.guard() = None;
+    *PLAYING.guard() = None;
+    *LIVE_FLASH.guard() = None;
+}
+
 pub fn tick() {
     TICKS.fetch_add(1, AtomicOrdering::Relaxed);
     tick_flash();
@@ -292,17 +299,14 @@ fn now(partial: f32) -> f32 {
     TICKS.load(AtomicOrdering::Relaxed) as f32 + partial
 }
 
-// Id of the first gun known to the animations for which `matches` says yes (the client knows a gun
-// by its animation files: `aim/` or `shot/`).
-pub fn find_gun(matches: impl Fn(&str) -> bool) -> Option<String> {
+// Ids of the guns that have animation files.
+pub fn gun_ids() -> Vec<String> {
     let aims = AIMS.read_guard();
     let shots = SHOTS.read_guard();
-    let found = aims
-        .keys()
-        .chain(shots.keys())
-        .find(|id| matches(id.as_str()))
-        .cloned();
-    found
+    let mut ids: Vec<String> = aims.keys().chain(shots.keys()).cloned().collect();
+    ids.sort();
+    ids.dedup();
+    ids
 }
 
 // How much the field of view narrows when aiming this gun.
@@ -1141,6 +1145,7 @@ impl ClientReloadListener for Listener {
             *AIMS.write_guard() = aims;
             *MODELS.write_guard() = models;
             *CLIPS.write_guard() = clips;
+            crate::guns::forget_client_items();
         }))
     }
 }

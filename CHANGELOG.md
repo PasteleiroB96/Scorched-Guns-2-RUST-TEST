@@ -4,9 +4,9 @@
 
 - Fixed `horizon-mod.toml` so the launcher can read it (registry only fields removed).
 - Mobs with `NoAI` only hold the gun.
-- Server side bullets, reloads and armed mobs are no longer carried to the next world.
-- Added the missing Antique Blueprint and subtitle texts.
-- Less repeated work when checking which item is ammo.
+- Bullets, reloads, armed mobs and other per world state are no longer carried to the next world.
+- Added the missing Antique Blueprint and subtitle texts; "Reloading..." in the HUD is now translated.
+- Less repeated work when checking which item is a gun or ammo.
 - Removed unused files and translated the remaining Portuguese comments and names.
 
 ## 1.0.0
