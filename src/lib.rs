@@ -12,6 +12,7 @@ mod loot;
 mod gun_types;
 mod guns;
 mod locks;
+mod math;
 mod particles;
 mod poses;
 mod sounds;

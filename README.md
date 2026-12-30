@@ -2,7 +2,7 @@
 
 A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecraft Rust Edition, Minecraft 26.4.1).
 
-**Version 1.0.1: the Antique tier.**
+**Version 1.0.2: the Antique tier.**
 
 ## Features
 
@@ -92,7 +92,8 @@ Every file in `src/` starts with a summary of what it does and what it is linked
 
 | To change | Look at |
 |---|---|
-| Firing, reloading, bullets, block breaking | `src/guns.rs` |
+| Gun data, client side | `src/guns/data.rs`, `client.rs` |
+| Firing, reloading, bullet flight, block breaking | `src/guns/firing.rs`, `magazine.rs`, `flight.rs` |
 | Gun type presets | `src/gun_types.rs` |
 | Mobs / mannequin | `src/guns/mobs.rs`, `mannequin.rs` |
 | Headshots, special interactions | `src/guns/headshot.rs`, `quirks.rs` |

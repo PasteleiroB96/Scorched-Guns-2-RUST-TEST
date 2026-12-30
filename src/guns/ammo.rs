@@ -1,6 +1,7 @@
 // Ammo files (`data/<ns>/ammo/*.json`): which gun types accept them, damage, bonuses and effects.
 // Linked to: guns (loading and firing), guns/hud, guns/mobs.
 
+use super::seen::Seen;
 use super::*;
 use std::collections::BTreeMap;
 
@@ -21,7 +22,7 @@ pub(super) struct Ammo {
 
 static AMMO: RwLock<BTreeMap<String, Arc<Ammo>>> = RwLock::new(BTreeMap::new());
 // (shot, target) pairs that already got the effects: once per shot, not per pellet.
-static AFFECTED: Mutex<Vec<(u64, u128)>> = Mutex::new(Vec::new());
+static AFFECTED: Seen = Seen::new();
 
 fn read(id: &str, json: &Value) -> Ammo {
     let number = |value: &Value, default: f64| value.as_f64().unwrap_or(default).max(0.0);
@@ -240,15 +241,8 @@ pub(super) fn affect(
     let Some(uuid) = victim.uuid(host) else {
         return;
     };
-    {
-        let mut done = AFFECTED.guard();
-        if done.contains(&(shot, uuid)) {
-            return;
-        }
-        if done.len() >= 64 {
-            done.remove(0);
-        }
-        done.push((shot, uuid));
+    if !AFFECTED.first(shot, uuid) {
+        return;
     }
     for (name, ticks, amplifier) in &ammo.effects {
         if let Some(key) = host.effect_key(name) {
@@ -267,5 +261,5 @@ pub(super) fn affect(
 
 // Forgets who was already affected by each shot (the world closed). The loaded ammo files stay.
 pub(super) fn clear() {
-    AFFECTED.guard().clear();
+    AFFECTED.clear();
 }

@@ -96,22 +96,7 @@ pub(super) fn head_box(host: &mut dyn ServerHost, entity: EntityRef) -> Option<[
 
 // Whether the segment `from`-`to` goes through the box, and where (0 to 1).
 pub(super) fn crosses(from: [f64; 3], to: [f64; 3], corners: [[f64; 3]; 2]) -> Option<f64> {
-    let (mut enter, mut exit) = (0.0_f64, 1.0_f64);
-    for axis in 0..3 {
-        let low = corners[0][axis] - 0.03;
-        let high = corners[1][axis] + 0.03;
-        let step = to[axis] - from[axis];
-        if step.abs() < 1e-12 {
-            if from[axis] < low || from[axis] > high {
-                return None;
-            }
-            continue;
-        }
-        let (a, b) = ((low - from[axis]) / step, (high - from[axis]) / step);
-        enter = enter.max(a.min(b));
-        exit = exit.min(a.max(b));
-    }
-    (enter <= exit).then_some(enter)
+    crate::math::box_entry(from, to, corners, 0.03)
 }
 
 // The critical hit sparks and sound.

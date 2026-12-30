@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.2
+
+- Code cleanup, no change in game: `guns.rs` split into smaller files and repeated code shared.
+
 ## 1.0.1
 
 - Fixed `horizon-mod.toml` so the launcher can read it (registry only fields removed).
