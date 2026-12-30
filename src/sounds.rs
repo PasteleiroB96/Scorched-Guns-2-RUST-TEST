@@ -1,4 +1,5 @@
-// The `sounds` block of a gun file: fire sound and the timed reload and shot cues. Linked to: guns.
+// The `sounds` block of a gun file: fire sound and the timed reload and shot cues.
+// Linked to: guns/data, guns/firing, guns/magazine.
 
 use mod_api::serde_json::Value;
 

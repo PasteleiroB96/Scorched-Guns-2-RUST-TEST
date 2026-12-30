@@ -1,5 +1,5 @@
 // Gun sounds that follow whoever made them, and the smoke ring, both built on the client from a short message.
-// Linked to: guns, guns/mobs (they send), particles (`ring_particle`).
+// Linked to: guns/client, guns/firing, guns/mobs (they send), particles (`ring_particle`).
 
 use crate::locks::MutexExt;
 use crate::particles::ring_particle;

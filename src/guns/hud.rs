@@ -1,4 +1,4 @@
-// Ammo HUD in the bottom right corner and the two messages that feed it. Linked to: guns, guns/ammo, guns/quirks, lib.
+// Ammo HUD in the bottom right corner and the two messages that feed it. Linked to: guns/client, guns/ammo, guns/quirks, lib.
 
 use super::*;
 

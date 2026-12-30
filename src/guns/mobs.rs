@@ -1,5 +1,5 @@
 // Skeletons, zombies and pillagers (modded ones too) pick up dropped guns and shoot. Range and accuracy per family
-// are in `Family::style`. Linked to: guns (bullets), lib (entity tick and death).
+// are in `Family::style`. Linked to: guns/firing, guns/flight (bullets), lib (entity tick and death).
 
 use super::*;
 use crate::effects;

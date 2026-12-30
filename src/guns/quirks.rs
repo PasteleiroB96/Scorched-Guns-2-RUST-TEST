@@ -1,5 +1,5 @@
 // Per gun interactions: draw time, wet powder, recoil jump, point blank push, candles and campfires.
-// Linked to: guns, guns/hud, guns/world, gun_types.
+// Linked to: guns/firing, guns/flight, guns/hud, guns/world, gun_types.
 
 use super::seen::Seen;
 use super::*;

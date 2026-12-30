@@ -1,5 +1,5 @@
 // Ammo files (`data/<ns>/ammo/*.json`): which gun types accept them, damage, bonuses and effects.
-// Linked to: guns (loading and firing), guns/hud, guns/mobs.
+// Linked to: guns/data, firing, flight, magazine, hud, tooltip and mobs.
 
 use super::seen::Seen;
 use super::*;

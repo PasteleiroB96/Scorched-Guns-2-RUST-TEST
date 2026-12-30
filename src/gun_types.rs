@@ -1,5 +1,5 @@
 // Presets of `"type"` (pistol, rifle, shotgun): everything a gun file does not say comes from here.
-// Linked to: guns (the reload listener calls `expand` before reading a gun file).
+// Linked to: guns/data (the reload listener calls `expand` before reading a gun file).
 
 use mod_api::serde_json::{self, json, Value};
 

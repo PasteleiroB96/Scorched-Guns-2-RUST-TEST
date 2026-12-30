@@ -1,5 +1,6 @@
 // Client side of the bullets: tracers, bullet holes and the flyby sound, plus the network message with the flight
-// segments and the segment/box test. Linked to: guns (the server flies the bullets and sends the segments).
+// segments and the segment/box test. Linked to: guns/flight (the server flies the bullets and sends the segments),
+// guns/client, lib.
 
 use crate::math::{add, box_entry, cross, length, scale, sub};
 use crate::locks::MutexExt;

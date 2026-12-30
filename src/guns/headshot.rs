@@ -1,5 +1,5 @@
 // Headshots for bullets and other projectiles (1.5x). Head boxes of vanilla creatures from the original mod.
-// Linked to: guns (`fly`), lib (projectile and damage hooks), tag `scguns:no_head`.
+// Linked to: guns/flight (bullets), lib (projectile and damage hooks), tag `scguns:no_head`.
 
 use super::*;
 

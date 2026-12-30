@@ -1,3 +1,6 @@
+# Rust package of Scorched Guns 2 for Horizon: name, version, dependencies and release profile.
+# Linked to: horizon-mod.toml (keep both versions equal), src/lib.rs (entry point).
+
 [package]
 name = "scguns"
 version = "1.0.2"

@@ -1,5 +1,5 @@
 // First person drawing of the guns: bone models, animation clips, aiming, kick, player arms and muzzle flash, read from
-// `assets/<ns>/gun_animations/`. Linked to: guns (which clip to play), lib (render_hand).
+// `assets/<ns>/gun_animations/`. Linked to: guns/client (which clip to play), lib (render_hand).
 
 use mod_api::serde_json::{self, Value};
 use mod_api::*;

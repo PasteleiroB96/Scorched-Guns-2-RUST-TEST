@@ -1,5 +1,6 @@
 // The Antique Blueprint item: stores the chosen recipe inside the item. Also `stored_data`, the helper that reads the
-// custom data of any item. Linked to: blueprint_screen, bench, guns.
+// custom data of any item. Linked to: blueprint_screen, bench, guns/data, guns/ammo, guns/mobs (they use
+// `stored_data`).
 
 use crate::bench;
 use mod_api::*;

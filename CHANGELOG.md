@@ -2,6 +2,7 @@
 
 ## 1.0.2
 
+- Updated the file header comments and the code map in the README.
 - Fixed the shooter not hearing their own shot (unloaded gun in Creative).
 - Code cleanup, no change in game: `guns.rs` split into smaller files and repeated code shared.
 

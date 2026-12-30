@@ -1,5 +1,5 @@
 // The `particles` block of a gun file and the math of the muzzle point and smoke ring. `KNOWN` lists the particle
-// types a gun may use. Linked to: guns, effects.
+// types a gun may use. Linked to: guns/data, guns/firing, effects.
 
 use mod_api::serde_json::Value;
 

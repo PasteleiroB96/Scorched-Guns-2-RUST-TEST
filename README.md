@@ -92,14 +92,22 @@ Every file in `src/` starts with a summary of what it does and what it is linked
 
 | To change | Look at |
 |---|---|
-| Gun data, client side | `src/guns/data.rs`, `client.rs` |
-| Firing, reloading, bullet flight, block breaking | `src/guns/firing.rs`, `magazine.rs`, `flight.rs` |
-| Gun type presets | `src/gun_types.rs` |
-| Mobs / mannequin | `src/guns/mobs.rs`, `mannequin.rs` |
-| Headshots, special interactions | `src/guns/headshot.rs`, `quirks.rs` |
+| Entry point, game hooks | `src/lib.rs` |
+| Gun loading and data | `src/guns/data.rs`, `src/gun_types.rs` |
+| Messages, server tick, world reset | `src/guns.rs` |
+| Client side: aiming, prediction, recoil | `src/guns/client.rs` |
+| Firing and reloading | `src/guns/firing.rs`, `magazine.rs` |
+| Bullet flight, block breaking, tracers | `src/guns/flight.rs`, `src/bullets.rs` |
+| Ammo | `src/guns/ammo.rs` |
+| Headshots, special interactions | `src/guns/headshot.rs`, `quirks.rs`, `seen.rs` |
 | World reactions | `src/guns/world.rs`, `impact.rs` |
-| First person drawing | `src/animation.rs` |
-| HUD, sounds that follow, smoke | `src/guns/hud.rs`, `src/effects.rs` |
+| Mobs and mannequin | `src/guns/mobs.rs`, `mannequin.rs` |
+| HUD and tooltip | `src/guns/hud.rs`, `tooltip.rs` |
+| First person, third person pose, camera | `src/animation.rs`, `poses.rs`, `feel.rs` |
+| Sounds and particles | `src/sounds.rs`, `effects.rs`, `particles.rs` |
+| Gun Bench and Antique Blueprint | `src/bench.rs`, `blueprint.rs`, `blueprint_screen.rs` |
+| Bonus chest | `src/loot.rs` |
+| Shared helpers | `src/math.rs`, `locks.rs` |
 
 ## Install
 

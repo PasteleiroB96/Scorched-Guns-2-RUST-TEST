@@ -1,5 +1,5 @@
 // Test dummy: right click a `minecraft:mannequin` holding a gun (empty hand) to be shot; sneak to toggle repeat.
-// Linked to: guns, guns/mobs (same firing code), lib.
+// Linked to: guns/mobs (same firing code), lib.
 
 use super::*;
 use std::collections::BTreeMap;
