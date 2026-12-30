@@ -2,7 +2,7 @@
 
 A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecraft Rust Edition, Minecraft 26.4.1).
 
-**Version 1.0.2: the Antique tier.**
+**Version 1.0.3: the Antique tier.**
 
 ## Features
 

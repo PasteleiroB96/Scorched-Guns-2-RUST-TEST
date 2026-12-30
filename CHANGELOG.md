@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- Performance: dropped guns now look for a mob to hold them, so empty handed mobs no longer search around them.
+- Performance: the release build is optimized for speed instead of size.
+
 ## 1.0.2
 
 - Updated the file header comments and the code map in the README.
