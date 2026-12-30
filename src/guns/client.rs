@@ -183,6 +183,7 @@ pub fn recoiled(value: i32) -> Result<(), String> {
         PREDICTED.store(left - 1, AtomicOrdering::Relaxed);
     } else {
         *PENDING_SHOT.guard() = Some(value & 1 != 0);
+        UNHEARD_SHOT.store(true, AtomicOrdering::Relaxed);
     }
     Ok(())
 }
@@ -207,6 +208,38 @@ pub(super) static PREDICT_FOR: AtomicU32 = AtomicU32::new(0);
 pub(super) static NEXT_SHOT: AtomicU32 = AtomicU32::new(0);
 
 // Shows kick, flash and sound at the click, without waiting for the server, when the shot should happen.
+// Set when the server confirms a shot this client did not predict, so its sound is still missing.
+static UNHEARD_SHOT: AtomicBool = AtomicBool::new(false);
+
+// Plays the shooter's own shot sound and returns the gun's wait between shots.
+fn play_own_shot(host: &mut dyn ClientHost, player: PlayerRef, gun: &str) -> u32 {
+    // In singleplayer the gun data is at hand; on a server, the default applies.
+    let data = GUNS.read_guard().get(gun).cloned();
+    let (sound_name, wait) = data.map_or((DEFAULT_FIRE.to_string(), 6), |data| {
+        (data.sounds.fire().to_string(), data.rate.max(1) as u32)
+    });
+    let own = effects::Cue {
+        name: sound_name,
+        emitter: player.entity().id(),
+        volume: 1.0,
+        pitch: 1.0,
+        range: effects::SHOT_RANGE,
+        heard_by_emitter: false,
+    };
+    effects::play(host, &own);
+    wait
+}
+
+// The server skips the shooter when it sends the shot sound, so an unpredicted shot plays it here.
+fn play_unheard_shot(host: &mut dyn ClientHost) {
+    if !UNHEARD_SHOT.swap(false, AtomicOrdering::Relaxed) {
+        return;
+    }
+    if let (Some(player), Some(gun)) = (host.local_player(), held_gun(host)) {
+        play_own_shot(host, player, &gun);
+    }
+}
+
 pub(super) fn predict(host: &mut dyn ClientHost, aiming: bool) {
     if NEXT_SHOT.load(AtomicOrdering::Relaxed) > 0 {
         return;
@@ -234,20 +267,7 @@ pub(super) fn predict(host: &mut dyn ClientHost, aiming: bool) {
     let Some(name) = held_gun(host) else {
         return;
     };
-    // In singleplayer the gun data is at hand; on a server, the default applies.
-    let gun = GUNS.read_guard().get(&name).cloned();
-    let (sound_name, wait) = gun.map_or((DEFAULT_FIRE.to_string(), 6), |gun| {
-        (gun.sounds.fire().to_string(), gun.rate.max(1) as u32)
-    });
-    let own = effects::Cue {
-        name: sound_name,
-        emitter: player.entity().id(),
-        volume: 1.0,
-        pitch: 1.0,
-        range: effects::SHOT_RANGE,
-        heard_by_emitter: false,
-    };
-    effects::play(host, &own);
+    let wait = play_own_shot(host, player, &name);
     *PENDING_SHOT.guard() = Some(aiming);
     start_recoil(host);
     PREDICTED.fetch_add(1, AtomicOrdering::Relaxed);
@@ -581,6 +601,7 @@ pub fn client_tick(host: &mut dyn ClientHost) {
             .map(|(_, key)| *key)
     });
     predict_tick(host);
+    play_unheard_shot(host);
     track_use(host);
     track_held(host);
     start_reload_clip(host);
@@ -604,6 +625,7 @@ pub(super) fn clear_client() {
     };
     *PENDING_RELOAD.guard() = None;
     *PENDING_SHOT.guard() = None;
+    UNHEARD_SHOT.store(false, AtomicOrdering::Relaxed);
     *LAST_HELD.guard() = None;
     PREDICTED.store(0, AtomicOrdering::Relaxed);
     NEXT_SHOT.store(0, AtomicOrdering::Relaxed);
