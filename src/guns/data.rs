@@ -135,6 +135,9 @@ pub fn register(event: &mut AddServerReloadListenersEvent<'_>) {
 // Gun items already resolved (item key and gun), rebuilt when data reloads.
 pub(super) static ITEMS: Mutex<Vec<(ItemKey, Arc<Gun>)>> = Mutex::new(Vec::new());
 
+// The vanilla crossbow's key, looked up once instead of for every item that is not a gun.
+static CROSSBOW: Mutex<Option<ItemKey>> = Mutex::new(None);
+
 pub(super) fn gun_for(host: &dyn Host, stack: &ItemStack) -> Option<Arc<Gun>> {
     let key = |name: &str| Identifier::parse(name).ok().and_then(|id| host.item_key(&id));
     {
@@ -151,8 +154,14 @@ pub(super) fn gun_for(host: &dyn Host, stack: &ItemStack) -> Option<Arc<Gun>> {
         }
     }
     // Only a crossbow can be a disguised gun; other items do not even have their data read.
-    if key("minecraft:crossbow") != Some(stack.item()) {
-        return None;
+    {
+        let mut crossbow = CROSSBOW.guard();
+        if crossbow.is_none() {
+            *crossbow = key("minecraft:crossbow");
+        }
+        if *crossbow != Some(stack.item()) {
+            return None;
+        }
     }
     let tag = mobs::disguised_as(stack)?;
     GUNS.read_guard()

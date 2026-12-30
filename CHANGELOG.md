@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.5
+
+- Performance: the first person animation no longer copies the bone names every frame.
+- Performance: the vanilla crossbow is looked up once when checking whether an item is a gun.
+
+## 1.0.4
+
+- Performance: armed mobs and the mannequin read the player list of the dimension instead of searching all entities.
+- Armed mobs and the mannequin ignore dead players.
+
 ## 1.0.3
 
 - Performance: dropped guns now look for a mob to hold them, so empty handed mobs no longer search around them.
