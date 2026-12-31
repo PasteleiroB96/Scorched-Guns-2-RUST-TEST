@@ -2,11 +2,11 @@
 
 A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecraft Rust Edition, Minecraft 26.4.1).
 
-**Version 1.1.0: the Antique tier, plus the Frontier materials.**
+**Version 1.2.0: the Antique tier, plus the Frontier materials.**
 
 ## Features
 
-- Six guns with 3D models, first person animations and player arms: Flintlock Pistol, Hand Cannon, Musket, Blunderbuss, Doublet and Repeating Musket.
+- Seven guns with 3D models, first person animations and player arms: Flintlock Pistol, Hand Cannon, Musket, Blunderbuss, Doublet, Repeating Musket and Longarm.
 - Gun Bench and Antique Blueprint; powder and ball, grapeshot and crafting parts.
 - Real bullets flown by the mod: tracers, bullet holes, headshots (1.5x), shields, falloff, `/tick freeze` support.
 - World reactions: fragile blocks break, iron doors can be forced, bells, targets, TNT, water, candles, stalactites.
@@ -69,6 +69,8 @@ A new gun still needs its item and assets. Use the files of an existing gun as a
 | `assets/<ns>/lang/` | `item.<ns>.<gun>` |
 
 The Gun Bench recipes and blueprint pages of the built-in guns are in code (`src/bench.rs`).
+
+Bullet by bullet reload: list in `reload_inserts` the ticks, inside a loop of `reload` ticks, where one round goes in (for example `"reload": 25, "reload_inserts": [8, 18]`). `reload_start` is the time before the loop and `insert_sound` the sound of each round.
 
 ## Add ammo
 

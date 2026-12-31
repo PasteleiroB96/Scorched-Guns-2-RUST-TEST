@@ -69,5 +69,7 @@
   "item.scguns.shotgun_shell": "Shotgun Shell",
   "item.scguns.repeating_musket": "Repeating Musket",
   "subtitle.scguns.mag_out": "Mag Out",
-  "scguns.desc.repeating_musket": "A gunsmith's attempt to solve the musket's slow reload. The crank mechanism was ingenious, if temperamental."
+  "scguns.desc.repeating_musket": "A gunsmith's attempt to solve the musket's slow reload. The crank mechanism was ingenious, if temperamental.",
+  "item.scguns.longarm": "Fencer Longarm",
+  "scguns.desc.longarm": "An early revolver design, the Longarm was a favorite among lawmen and outlaws alike. Its balance of power and portability made it a versatile sidearm."
 }

@@ -22,6 +22,11 @@ pub(super) struct Gun {
     pub(super) rate: i32,
     pub(super) magazine: u8,
     pub(super) reload: i32,
+    // Bullet by bullet reload: `reload_inserts` are the ticks, inside a loop of `reload` ticks, where one
+    // round goes in; `reload_start` comes once before the loop. Empty list: the whole magazine at once.
+    pub(super) reload_start: i32,
+    pub(super) reload_inserts: Vec<i32>,
+    pub(super) insert_sound: String,
     // Bullets per shot (pellets) and their spread, in degrees.
     pub(super) pellets: u8,
     pub(super) spread: f64,
@@ -75,6 +80,12 @@ pub(super) fn read_gun(id: &str, json: &Value) -> Gun {
         rate: number("rate", 6.0) as i32,
         magazine: number("magazine", 1.0).clamp(1.0, 255.0) as u8,
         reload: number("reload", 50.0) as i32,
+        reload_start: number("reload_start", 0.0).clamp(0.0, 1200.0) as i32,
+        reload_inserts: inserts(json),
+        insert_sound: json["insert_sound"]
+            .as_str()
+            .unwrap_or("scguns:item.mag_in.mag_in")
+            .to_string(),
         pellets: number("pellets", 1.0).clamp(1.0, 255.0) as u8,
         spread: number("spread", 0.0),
         speed: number("speed", 5.0).max(0.1),
@@ -93,6 +104,52 @@ pub(super) fn read_gun(id: &str, json: &Value) -> Gun {
         particles: GunParticles::read(json),
     }
 }
+
+// The `reload_inserts` field, in order.
+fn inserts(json: &Value) -> Vec<i32> {
+    let mut ticks: Vec<i32> = json["reload_inserts"]
+        .as_array()
+        .map(|list| {
+            list.iter()
+                .filter_map(Value::as_i64)
+                .map(|tick| tick.clamp(1, 1200) as i32)
+                .collect()
+        })
+        .unwrap_or_default();
+    ticks.sort_unstable();
+    ticks.dedup();
+    ticks
+}
+
+impl Gun {
+    // Loads one round at a time.
+    pub(super) fn single_reload(&self) -> bool {
+        !self.reload_inserts.is_empty()
+    }
+
+    // Tick of the reload at which the round number `round` (from 0) goes in.
+    pub(super) fn insert_at(&self, round: i32) -> i32 {
+        let per_loop = self.reload_inserts.len().max(1) as i32;
+        let inside = self
+            .reload_inserts
+            .get((round % per_loop) as usize)
+            .copied()
+            .unwrap_or(self.reload);
+        self.reload_start + (round / per_loop) * self.reload + inside
+    }
+
+    // Ticks to fill an empty magazine (mobs and the mannequin wait this long).
+    pub(super) fn full_reload(&self) -> i32 {
+        if self.single_reload() {
+            self.insert_at(i32::from(self.magazine) - 1) + RELOAD_TAIL
+        } else {
+            self.reload
+        }
+    }
+}
+
+// Ticks of the loop animation still played after the last round goes in.
+pub(super) const RELOAD_TAIL: i32 = 4;
 
 // Reader of the `data/*/guns` folder, registered in lib.rs: loads the guns on every data reload.
 pub(super) struct Listener;

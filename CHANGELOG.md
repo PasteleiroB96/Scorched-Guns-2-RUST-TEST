@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- New Antique gun: Longarm, a one handed revolver (5 shots, compact copper rounds).
+- Bullet by bullet reload: one round at a time, interrupted by shooting; switching items keeps the rounds already in.
+- New gun file fields: `reload_start`, `reload_inserts`, `insert_sound`.
+
 ## 1.1.0
 
 Frontier tier, step 1: materials.

@@ -231,6 +231,9 @@ struct ClipPlay {
     name: String,
     start: f32,
     speed: f32,
+    // Bullet by bullet reload: how long `reload_loop` repeats. `reload_start` comes before it and
+    // `reload_stop` after. Any other clip replaces this one, which ends the sequence.
+    loop_ticks: Option<f32>,
 }
 
 // The pose of a bone at one moment of the clip.
@@ -512,8 +515,43 @@ pub fn play_clip(gun: &str, name: &str, ticks: Option<f32>) -> bool {
         name: name.to_string(),
         start: TICKS.load(AtomicOrdering::Relaxed) as f32,
         speed,
+        loop_ticks: None,
     });
     true
+}
+
+// Starts a bullet by bullet reload: start, the loop for `loop_ticks` and stop.
+pub fn play_single_reload(gun: &str, loop_ticks: f32) {
+    if play_clip(gun, "reload_start", None) {
+        if let Some(play) = CLIP_PLAY.guard().as_mut() {
+            play.loop_ticks = Some(loop_ticks);
+        }
+    }
+}
+
+// Moves a bullet by bullet reload to its next clip when due. `at` is the current time in ticks.
+fn advance(play: &mut ClipPlay, clips: &BTreeMap<String, Clip>, at: f32) {
+    let Some(total) = play.loop_ticks else {
+        return;
+    };
+    let Some(length) = clips.get(&play.name).map(|clip| clip.length * 20.0) else {
+        return;
+    };
+    let elapsed = at - play.start;
+    if play.name == "reload_start" && elapsed >= length {
+        play.name = "reload_loop".to_string();
+        play.start += length;
+    } else if play.name == "reload_loop" {
+        // While looping, `loop_ticks` counts what is left after the cycles already played.
+        if elapsed >= total {
+            play.name = "reload_stop".to_string();
+            play.start += total;
+            play.loop_ticks = None;
+        } else if elapsed >= length {
+            play.start += length;
+            play.loop_ticks = Some(total - length);
+        }
+    }
 }
 
 // Catmull-rom interpolation between frame `i` and the next.
@@ -575,9 +613,10 @@ fn current_poses<'a>(
         add_poses(&mut poses, idle, 0.0);
     }
     let mut playing = CLIP_PLAY.guard();
-    let Some(play) = playing.as_ref().filter(|play| play.gun == gun) else {
+    let Some(play) = playing.as_mut().filter(|play| play.gun == gun) else {
         return poses;
     };
+    advance(play, clips, now(partial));
     let seconds = (now(partial) - play.start).max(0.0) / 20.0 * play.speed;
     let Some(clip) = clips.get(&play.name) else {
         return poses;

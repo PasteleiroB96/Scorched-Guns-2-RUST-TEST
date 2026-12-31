@@ -145,7 +145,7 @@ fn step(host: &mut dyn ServerHost, id: u32, state: &mut State) -> bool {
     state.rounds = state.rounds.min(gun.magazine).saturating_sub(1);
     if state.rounds == 0 {
         state.rounds = gun.magazine;
-        state.wait = gun.reload;
+        state.wait = gun.full_reload();
     } else {
         state.wait = gun.rate.max(10);
     }

@@ -1,4 +1,4 @@
-// Reloading on the server: magazines, the running reloads and their sound cues.
+// Reloading on the server: magazines, bullet by bullet reloads, the running reloads and their sound cues.
 // Linked to: data (gun), ammo, client (reload clip), firing (wait between shots).
 
 use super::*;
@@ -9,6 +9,10 @@ pub(super) struct Reload {
     pub(super) gun: Arc<Gun>,
     pub(super) slot: usize,
     pub(super) left: i32,
+    pub(super) elapsed: i32,
+    // Bullet by bullet: rounds already put in and rounds this reload will put in (0 for a whole magazine).
+    pub(super) inserted: i32,
+    pub(super) rounds: i32,
 }
 
 pub(super) static RELOADS: Mutex<Vec<Reload>> = Mutex::new(Vec::new());
@@ -26,14 +30,14 @@ pub(super) static MAGAZINES: Mutex<BTreeMap<(u128, String), u8>> = Mutex::new(BT
 // whole reload (the original's `rate` of 6 ticks only applies between shots of one magazine).
 pub(super) fn next_wait(player: u128, gun: &Gun) -> i32 {
     if gun.magazine <= 1 {
-        return gun.reload;
+        return gun.full_reload();
     }
     let mut fired = MAGAZINES.guard();
     let count = fired.entry((player, gun.id.clone())).or_insert(0);
     *count += 1;
     if *count >= gun.magazine {
         *count = 0;
-        gun.reload
+        gun.full_reload()
     } else {
         gun.rate
     }
@@ -75,18 +79,42 @@ pub(super) fn start_reload(host: &mut dyn ServerHost, player: PlayerRef) -> Opti
     let Some(slot) = player.selected_slot(host) else {
         return None;
     };
+    let uuid = player.uuid();
+    if RELOADS.guard().iter().any(|reload| reload.player == uuid) {
+        return None;
+    }
     let next = ammo::next(host, player, &gun, &held, loaded(&held));
-    if next.is_none_or(|id| ammo::stacks(host, player, &id).is_empty()) {
+    let carried: u32 = next.map_or(0, |id| {
+        ammo::stacks(host, player, &id)
+            .iter()
+            .map(|(_, stack)| stack.count())
+            .sum()
+    });
+    if carried == 0 {
         sound(host, player, "minecraft:block.dispenser.fail", 0.6, 1.4);
         return None;
     }
+    // Bullet by bullet: as many rounds as fit and are carried.
+    let room = i32::from(gun.magazine) - loaded(&held).max(0);
+    let (rounds, ticks) = if gun.single_reload() {
+        let rounds = room.min(carried.min(255) as i32);
+        (rounds, gun.insert_at(rounds - 1) + RELOAD_TAIL)
+    } else {
+        (0, gun.reload)
+    };
     RELOADS.guard().push(Reload {
-        player: player.uuid(),
+        player: uuid,
         gun: gun.clone(),
         slot,
-        left: gun.reload,
+        left: ticks,
+        elapsed: 0,
+        inserted: 0,
+        rounds,
     });
-    let _ = player.set_item_cooldown(host, &gun.id, gun.reload);
+    // No item cooldown bullet by bullet: a shot may interrupt it.
+    if !gun.single_reload() {
+        let _ = player.set_item_cooldown(host, &gun.id, gun.reload);
+    }
     // A gun with reload sounds plays them, timed; without them, the two game sounds remain, start
     // and finish.
     if gun.sounds.reload.is_empty() {
@@ -94,7 +122,12 @@ pub(super) fn start_reload(host: &mut dyn ServerHost, player: PlayerRef) -> Opti
     } else {
         play_reload_cues(host, player, &gun, -1, 0);
     }
-    Some(gun.reload)
+    // The client reads a negative number as "bullet by bullet, loop for this long".
+    if gun.single_reload() {
+        Some(-(ticks - gun.reload_start))
+    } else {
+        Some(gun.reload)
+    }
 }
 
 // Tick of the reloads in progress.
@@ -137,28 +170,50 @@ pub(super) fn reload_step(host: &mut dyn ServerHost, reload: &mut Reload) -> boo
         return false;
     }
     reload.left -= 1;
-    let elapsed = reload.gun.reload - reload.left;
-    play_reload_cues(host, player, &reload.gun, elapsed - 1, elapsed);
-    if reload.left > 0 {
+    reload.elapsed += 1;
+    let (previous, elapsed) = (reload.elapsed - 1, reload.elapsed);
+    if reload.rounds == 0 {
+        play_reload_cues(host, player, &reload.gun, previous, elapsed);
+        if reload.left > 0 {
+            return true;
+        }
+        finish_reload(host, player, &reload.gun, reload.slot, u32::from(reload.gun.magazine));
+        return false;
+    }
+    // Bullet by bullet: the sounds of the start, then one round at each insert tick.
+    if elapsed <= reload.gun.reload_start {
+        play_reload_cues(host, player, &reload.gun, previous, elapsed);
+    }
+    if elapsed < reload.gun.insert_at(reload.inserted) {
         return true;
     }
-    finish_reload(host, player, &reload.gun, reload.slot);
-    false
+    if !finish_reload(host, player, &reload.gun, reload.slot, 1) {
+        return false;
+    }
+    sound(host, player, &reload.gun.insert_sound, 1.0, 1.0);
+    reload.inserted += 1;
+    reload.inserted < reload.rounds
 }
 
-// Reload finished: moves ammo from the inventory to the gun until the magazine is full.
-pub(super) fn finish_reload(host: &mut dyn ServerHost, player: PlayerRef, gun: &Gun, slot: usize) {
+// Moves up to `most` rounds from the inventory to the gun, without passing the magazine. Returns whether any went in.
+pub(super) fn finish_reload(
+    host: &mut dyn ServerHost,
+    player: PlayerRef,
+    gun: &Gun,
+    slot: usize,
+    most: u32,
+) -> bool {
     let Some(held) = host
         .living(player.entity())
         .and_then(|living| living.hand_item(host, Hand::Main))
     else {
-        return;
+        return false;
     };
     let have = loaded(&held).max(0);
-    let mut needed = u32::from(gun.magazine).saturating_sub(have as u32);
+    let mut needed = u32::from(gun.magazine).saturating_sub(have as u32).min(most);
     let mut taken = 0;
     let Some(round) = ammo::next(host, player, gun, &held, have) else {
-        return;
+        return false;
     };
     for (index, stack) in ammo::stacks(host, player, &round) {
         if needed == 0 {
@@ -170,7 +225,7 @@ pub(super) fn finish_reload(host: &mut dyn ServerHost, player: PlayerRef, gun: &
         taken += take;
     }
     if taken == 0 {
-        return;
+        return false;
     }
     if let Some(new) = with_loaded(&held, have + taken as i32, Some(&round)) {
         let _ = player.set_inventory_slot(host, slot as u32, Some(new));
@@ -178,4 +233,5 @@ pub(super) fn finish_reload(host: &mut dyn ServerHost, player: PlayerRef, gun: &
     if gun.sounds.reload.is_empty() {
         sound(host, player, "minecraft:item.crossbow.loading_end", 0.8, 1.0);
     }
+    true
 }

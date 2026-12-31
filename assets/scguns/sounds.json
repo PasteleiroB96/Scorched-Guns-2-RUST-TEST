@@ -69,5 +69,13 @@
         "name": "scguns:item/mag_out/mag_out"
       }
     ]
+  },
+  "item.scrapper.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns:item/scrapper/fire"
+      }
+    ]
   }
 }

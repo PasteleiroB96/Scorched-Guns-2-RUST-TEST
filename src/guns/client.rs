@@ -150,7 +150,11 @@ pub(super) fn start_reload_clip(host: &dyn ClientHost) {
         return;
     };
     if let Some(gun) = held_gun(host) {
-        animation::play_clip(&gun, "reload", Some(ticks as f32));
+        if ticks < 0 {
+            animation::play_single_reload(&gun, -ticks as f32);
+        } else {
+            animation::play_clip(&gun, "reload", Some(ticks as f32));
+        }
     }
 }
 

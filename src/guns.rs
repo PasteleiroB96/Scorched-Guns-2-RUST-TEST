@@ -35,7 +35,7 @@ use self::seen::Seen;
 
 use self::client::{CLIENT_ITEMS, held_gun, USE_HELD, USE_PRESSED, USE_REPLAY, AIM_DELAY, aiming, track_use, Recoil, RECOIL, RECOIL_CLIMB, RECOIL_HOLD, RECOIL_SNAP, RECOIL_RECOVER, AIM_RECOIL, PENDING_RELOAD, start_reload_clip, LAST_HELD, track_held, PENDING_SHOT, CLICK_AT, SERVER_GOT, SERVER_SPENT, TIMING, PREDICTED, PREDICT_FOR, NEXT_SHOT, predict, predict_tick, start_recoil, SHOT_WINDOW, OWN_EYE, SHOT_WINDOW_TICKS, OWN_FLASH_RANGE, track_eye, apply_recoil, view_bob, BOB_LIMIT, MAIN_SWING, OFF_SWING, goes_in_support_hand, clear_client};
 pub use self::client::{forget_client_items, gun_id, holds_gun, is_aiming, compute_fov_modifier, reloading, recoiled, DELAY_METER, particle_added, render_hand, attack_key, client_tick};
-use self::data::{Gun, DEFAULT_AMMO, GUNS, read_gun, Listener, ITEMS, gun_for, loaded, with_loaded};
+use self::data::{Gun, DEFAULT_AMMO, GUNS, read_gun, Listener, ITEMS, gun_for, loaded, with_loaded, RELOAD_TAIL};
 pub use self::data::{register};
 use self::flight::{MAX_HARDNESS, BREAKABLE_EXCEPTIONS, DAMAGE_TYPES, ALWAYS_BREAKS, HEAVY_ONLY, SWEEP_STEP, Bullet, BULLETS, SHIELDED, SHIELD_COOLDOWN, shield_stops, show_still, Near, Batch, fly, sweep, break_if_fragile, falloff};
 use self::magazine::{Reload, RELOADS, MOD_ID, RELOAD_KEY, MAGAZINES, next_wait, start_reload, tick_reloads, play_reload_cues, reload_step, finish_reload};
@@ -61,7 +61,7 @@ pub fn keep_recoil(recoil: ToClient<VarInt>) {
     *RECOIL_MSG.guard() = Some(recoil);
 }
 
-// The "reload started" message, server to client: the reload length in ticks.
+// The "reload started" message, server to client: the reload length in ticks (negative: bullet by bullet).
 static RELOAD_MSG: Mutex<Option<ToClient<VarInt>>> = Mutex::new(None);
 
 pub fn keep_reload_start(message: ToClient<VarInt>) {

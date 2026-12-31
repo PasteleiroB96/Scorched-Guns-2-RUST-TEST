@@ -379,7 +379,7 @@ fn fight(
     state.rounds = state.rounds.saturating_sub(1);
     if state.rounds == 0 {
         state.rounds = gun.magazine;
-        state.wait = gun.reload;
+        state.wait = gun.full_reload();
     } else {
         state.wait = gun.rate.max(10);
     }

@@ -235,6 +235,11 @@ pub(super) fn shoot(host: &mut dyn ServerHost, player: PlayerRef, aiming: bool) 
         let _ = player.set_item_cooldown(host, &gun.id, gun.rate.max(10));
         return false;
     }
+    // A shot interrupts a bullet by bullet reload.
+    let uuid = player.uuid();
+    RELOADS
+        .guard()
+        .retain(|reload| reload.player != uuid || reload.rounds == 0);
     if gun.heavy {
         quirks::jump_boost(host, entity, look);
     }

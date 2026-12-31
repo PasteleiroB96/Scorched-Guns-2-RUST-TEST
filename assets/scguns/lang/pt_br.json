@@ -69,5 +69,7 @@
   "item.scguns.shotgun_shell": "Cartucho de Escopeta",
   "item.scguns.repeating_musket": "Mosquete de Repetição",
   "subtitle.scguns.mag_out": "Carregador sai",
-  "scguns.desc.repeating_musket": "A tentativa de um armeiro de resolver a recarga lenta do mosquete. O mecanismo de manivela era engenhoso, ainda que temperamental."
+  "scguns.desc.repeating_musket": "A tentativa de um armeiro de resolver a recarga lenta do mosquete. O mecanismo de manivela era engenhoso, ainda que temperamental.",
+  "item.scguns.longarm": "Fencer Longarm",
+  "scguns.desc.longarm": "Um dos primeiros modelos de revólver, o Longarm era o favorito de homens da lei e foras da lei. O equilíbrio entre potência e portabilidade fazia dele uma arma secundária versátil."
 }

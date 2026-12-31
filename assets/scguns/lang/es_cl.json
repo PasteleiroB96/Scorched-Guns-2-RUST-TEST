@@ -69,5 +69,7 @@
   "item.scguns.shotgun_shell": "Cartucho de Escopeta",
   "item.scguns.repeating_musket": "Mosquete de Repetición",
   "subtitle.scguns.mag_out": "Cargador quitado",
-  "scguns.desc.repeating_musket": "El intento de un armero por resolver la lenta recarga del mosquete. El mecanismo de perilla era ingenioso, aunque temperamental."
+  "scguns.desc.repeating_musket": "El intento de un armero por resolver la lenta recarga del mosquete. El mecanismo de perilla era ingenioso, aunque temperamental.",
+  "item.scguns.longarm": "Fencer Longarm",
+  "scguns.desc.longarm": "Uno de los primeros diseños de revólver, El Longarm era un favorito entre los alguaciles y los forajidos. Su balance de poder y portabilidad lo hicieron un arma muy versatil."
 }
