@@ -66,5 +66,7 @@
   "item.scguns.buckshot": "Đạn Trứng",
   "item.scguns.compact_copper_round": "Đạn Đồng Gọn",
   "item.scguns.standard_copper_round": "Đạn Đồng Tiêu Chuẩn",
-  "item.scguns.shotgun_shell": "Đạn Shotgun"
+  "item.scguns.shotgun_shell": "Đạn Shotgun",
+  "item.scguns.repeating_musket": "Súng Hỏa Mai Tự Động",
+  "subtitle.scguns.mag_out": "Tháo băng đạn"
 }

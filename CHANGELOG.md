@@ -6,6 +6,7 @@ Frontier tier, step 1: materials.
 
 - Anthralite ore (stone and deepslate) in the Overworld; smelt or blast it into Anthralite Ingots.
 - Gun parts, copper casings, buckshot, compact and standard copper rounds and shotgun shells, all made in the crafting table. The new ammo has no gun yet.
+- New Antique gun: Repeating Musket (5 shots, magazine reload), made in the Gun Bench with the Antique Blueprint.
 
 ## 1.0.5
 

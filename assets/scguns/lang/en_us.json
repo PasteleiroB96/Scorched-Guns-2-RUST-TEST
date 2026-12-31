@@ -66,5 +66,7 @@
   "item.scguns.buckshot": "Buckshot",
   "item.scguns.compact_copper_round": "Compact Copper Round",
   "item.scguns.standard_copper_round": "Standard Copper Round",
-  "item.scguns.shotgun_shell": "Shotgun Shell"
+  "item.scguns.shotgun_shell": "Shotgun Shell",
+  "item.scguns.repeating_musket": "Repeating Musket",
+  "subtitle.scguns.mag_out": "Mag Out"
 }

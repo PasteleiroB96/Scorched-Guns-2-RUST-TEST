@@ -53,5 +53,21 @@
         "name": "scguns:item/gun_sounds/metal"
       }
     ]
+  },
+  "item.mag_in.mag_in": {
+    "subtitle": "subtitle.scguns.mag_in",
+    "sounds": [
+      {
+        "name": "scguns:item/mag_in/mag_in"
+      }
+    ]
+  },
+  "item.mag_out.mag_out": {
+    "subtitle": "subtitle.scguns.mag_out",
+    "sounds": [
+      {
+        "name": "scguns:item/mag_out/mag_out"
+      }
+    ]
   }
 }

@@ -6,7 +6,7 @@ A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecr
 
 ## Features
 
-- Five guns with 3D models, first person animations and player arms: Flintlock Pistol, Hand Cannon, Musket, Blunderbuss and Doublet.
+- Six guns with 3D models, first person animations and player arms: Flintlock Pistol, Hand Cannon, Musket, Blunderbuss, Doublet and Repeating Musket.
 - Gun Bench and Antique Blueprint; powder and ball, grapeshot and crafting parts.
 - Real bullets flown by the mod: tracers, bullet holes, headshots (1.5x), shields, falloff, `/tick freeze` support.
 - World reactions: fragile blocks break, iron doors can be forced, bells, targets, TNT, water, candles, stalactites.

@@ -66,5 +66,7 @@
   "item.scguns.buckshot": "Картеч",
   "item.scguns.compact_copper_round": "Мала Мідна Куля",
   "item.scguns.standard_copper_round": "Середня Мідна Куля",
-  "item.scguns.shotgun_shell": "Снаряд дробовика"
+  "item.scguns.shotgun_shell": "Снаряд дробовика",
+  "item.scguns.repeating_musket": "Магазинний Мушкет",
+  "subtitle.scguns.mag_out": "Магазин вийнято"
 }

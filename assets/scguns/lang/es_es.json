@@ -66,5 +66,7 @@
   "item.scguns.buckshot": "Perdigones",
   "item.scguns.compact_copper_round": "Cartucho de cobre compacto",
   "item.scguns.standard_copper_round": "Cartucho de cobre estándar",
-  "item.scguns.shotgun_shell": "Cartucho de Escopeta"
+  "item.scguns.shotgun_shell": "Cartucho de Escopeta",
+  "item.scguns.repeating_musket": "Mosquete de Repetición",
+  "subtitle.scguns.mag_out": "Cargador quitado"
 }

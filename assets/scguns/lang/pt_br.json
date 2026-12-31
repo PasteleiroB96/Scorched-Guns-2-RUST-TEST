@@ -18,7 +18,7 @@
   "subtitle.scguns.slap": "Tapa",
   "subtitle.scguns.rack": "Armando",
   "subtitle.scguns.jam": "Emperrando",
-  "subtitle.scguns.mag_in": "Carregando",
+  "subtitle.scguns.mag_in": "Carregador encaixa",
   "death.attack.scguns.bullet.killed": "%1$s foi baleado por %2$s",
   "death.attack.scguns.bullet.killed.item": "%1$s foi baleado por %2$s usando %3$s",
   "death.attack.scguns.bullet.killed.player": "%1$s foi baleado por %2$s",
@@ -66,5 +66,7 @@
   "item.scguns.buckshot": "Chumbo Grosso",
   "item.scguns.compact_copper_round": "Bala de Cobre Compacta",
   "item.scguns.standard_copper_round": "Bala de Cobre Padrão",
-  "item.scguns.shotgun_shell": "Cartucho de Escopeta"
+  "item.scguns.shotgun_shell": "Cartucho de Escopeta",
+  "item.scguns.repeating_musket": "Mosquete de Repetição",
+  "subtitle.scguns.mag_out": "Carregador sai"
 }

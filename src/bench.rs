@@ -49,6 +49,7 @@ static DEFS: &[Def] = &[
     Def { result: "scguns:handcannon", count: 1, blueprint: "scguns:antique_blueprint", needs: [None, None, Some("minecraft:stone"), None, Some("minecraft:flint"), Some("minecraft:cobblestone"), Some("scguns:stone_gun_barrel"), None, Some("#minecraft:planks"), Some("#minecraft:planks")] },
     Def { result: "scguns:blunderbuss", count: 1, blueprint: "scguns:antique_blueprint", needs: [None, None, Some("minecraft:stone"), None, Some("minecraft:flint"), Some("minecraft:cobblestone"), Some("scguns:stone_gun_barrel"), Some("scguns:stone_gun_barrel"), Some("#minecraft:planks"), Some("#minecraft:planks")] },
     Def { result: "scguns:doublet", count: 1, blueprint: "scguns:antique_blueprint", needs: [None, None, Some("minecraft:stone"), Some("scguns:stone_gun_barrel"), Some("minecraft:flint"), Some("minecraft:cobblestone"), Some("minecraft:stone"), Some("scguns:stone_gun_barrel"), Some("#minecraft:planks"), Some("#minecraft:planks")] },
+    Def { result: "scguns:repeating_musket", count: 1, blueprint: "scguns:antique_blueprint", needs: [Some("scguns:firing_unit"), Some("scguns:gun_parts"), None, None, Some("minecraft:flint"), Some("minecraft:cobblestone"), Some("scguns:stone_gun_barrel"), Some("scguns:stone_gun_barrel"), Some("#minecraft:planks"), Some("scguns:gun_magazine")] },
 ];
 
 // The recipes the bench knows, for the Antique Blueprint to show.

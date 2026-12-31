@@ -66,5 +66,7 @@
   "item.scguns.buckshot": "Дробь",
   "item.scguns.compact_copper_round": "Небольшой медный патрон",
   "item.scguns.standard_copper_round": "Медный патрон",
-  "item.scguns.shotgun_shell": "Патроны для дробовика"
+  "item.scguns.shotgun_shell": "Патроны для дробовика",
+  "item.scguns.repeating_musket": "Многозарядный мушкет",
+  "subtitle.scguns.mag_out": "Магазин вытащен"
 }

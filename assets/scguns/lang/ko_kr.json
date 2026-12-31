@@ -66,5 +66,7 @@
   "item.scguns.buckshot": "벅샷",
   "item.scguns.compact_copper_round": "소형 구리 탄약",
   "item.scguns.standard_copper_round": "표준 구리 탄약",
-  "item.scguns.shotgun_shell": "산탄총 탄약"
+  "item.scguns.shotgun_shell": "산탄총 탄약",
+  "item.scguns.repeating_musket": "연발 머스킷",
+  "subtitle.scguns.mag_out": "탄창 뺌"
 }

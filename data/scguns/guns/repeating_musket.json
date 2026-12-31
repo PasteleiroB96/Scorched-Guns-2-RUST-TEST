@@ -1,0 +1,47 @@
+{
+  "type": "rifle",
+  "pierce": 0,
+  "steady": 1.0,
+  "shield": {
+    "wear": 8,
+    "disable_chance": 0.0
+  },
+  "damage": 7.5,
+  "rate": 13,
+  "magazine": 5,
+  "reload": 69,
+  "spread": 3.0,
+  "speed": 5.0,
+  "life": 30,
+  "sounds": {
+    "fire": "scguns:item.blackpowder.fire",
+    "fire_volume": 2.0,
+    "reload": [
+      [
+        0.2917,
+        "scguns:item.mag_out.mag_out"
+      ],
+      [
+        1.5,
+        "scguns:item.mag_in.mag_in"
+      ],
+      [
+        1.7083,
+        "scguns:item.slap.slap"
+      ],
+      [
+        2.5,
+        "scguns:item.gun_sounds.metal"
+      ],
+      [
+        2.9167,
+        "scguns:item.gun_sounds.metal"
+      ]
+    ]
+  },
+  "muzzle": [
+    0.26,
+    -0.03,
+    0.4
+  ]
+}
