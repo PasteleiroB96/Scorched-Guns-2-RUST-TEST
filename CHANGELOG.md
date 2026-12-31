@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- New Antique guns: Fencer Carabine (7 shots) and Fencer Thumper (4 shots, grapeshot), both reloaded one round at a time.
+- New part: Wooden Stock.
+
 ## 1.2.0
 
 - New Antique gun: Longarm, a one handed revolver (5 shots, compact copper rounds).

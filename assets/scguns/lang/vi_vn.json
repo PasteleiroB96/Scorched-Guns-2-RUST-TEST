@@ -71,5 +71,11 @@
   "subtitle.scguns.mag_out": "Tháo băng đạn",
   "scguns.desc.repeating_musket": "Nỗ lực của một tay súng nhằm giải quyết vấn đề nạp đạn chậm của súng hỏa mai. Cơ chế tay quay rất khéo léo, nếu có tính khí thất thường.",
   "item.scguns.longarm": "Fencer Longarm",
-  "scguns.desc.longarm": "An early revolver design, the Longarm was a favorite among lawmen and outlaws alike. Its balance of power and portability made it a versatile sidearm."
+  "scguns.desc.longarm": "An early revolver design, the Longarm was a favorite among lawmen and outlaws alike. Its balance of power and portability made it a versatile sidearm.",
+  "item.scguns.wooden_stock": "Thân Gỗ",
+  "item.scguns.fencer_carabine": "Fencer Carabine",
+  "item.scguns.fencer_thumper": "Fencer Thumper",
+  "scguns.desc.fencer_carabine": "Một khẩu súng hỏa mai lên đạn bằng cần gạt do Fencer & Sons thiết kế. Băng đạn nằm trong báng khiến nó được dân biên viễn ưa chuộng.",
+  "scguns.desc.fencer_thumper": "A revolving pump action blunderbuss conversion, this prototype paved the path for future shotgun technology.",
+  "subtitle.scguns.bolt_pull": "Kéo chốt"
 }

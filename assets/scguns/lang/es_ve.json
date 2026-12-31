@@ -71,5 +71,11 @@
   "subtitle.scguns.mag_out": "Cargador quitado",
   "scguns.desc.repeating_musket": "El intento de un armero por resolver la lenta recarga del mosquete. El mecanismo de perilla era ingenioso, aunque temperamental.",
   "item.scguns.longarm": "Fencer Longarm",
-  "scguns.desc.longarm": "Uno de los primeros diseños de revólver, El Longarm era un favorito entre los alguaciles y los forajidos. Su balance de poder y portabilidad lo hicieron un arma muy versatil."
+  "scguns.desc.longarm": "Uno de los primeros diseños de revólver, El Longarm era un favorito entre los alguaciles y los forajidos. Su balance de poder y portabilidad lo hicieron un arma muy versatil.",
+  "item.scguns.wooden_stock": "Culata de madera",
+  "item.scguns.fencer_carabine": "Carabina Fencer",
+  "item.scguns.fencer_thumper": "Thumper Fencer",
+  "scguns.desc.fencer_carabine": "Un mosquete con acción de palanca diseñado por Fencer e Hijos. Con un cargador interno construido dentro de la culata, era un favorito entre los fronterizos.",
+  "scguns.desc.fencer_thumper": "Una conversión rotativa con acción de bombeo de un trabuco, Este prototipo marco el camino para la futura tecnología de las escopetas.",
+  "subtitle.scguns.bolt_pull": "Tirar del cerrojo"
 }

@@ -71,5 +71,11 @@
   "subtitle.scguns.mag_out": "탄창 뺌",
   "scguns.desc.repeating_musket": "머스켓의 느린 재장전 문제를 해결하려는 총제작자의 시도입니다. 변덕스럽기는 하지만 크랭크 메커니즘은 독창적이었습니다.",
   "item.scguns.longarm": "Fencer Longarm",
-  "scguns.desc.longarm": "An early revolver design, the Longarm was a favorite among lawmen and outlaws alike. Its balance of power and portability made it a versatile sidearm."
+  "scguns.desc.longarm": "An early revolver design, the Longarm was a favorite among lawmen and outlaws alike. Its balance of power and portability made it a versatile sidearm.",
+  "item.scguns.wooden_stock": "목재 개머리판",
+  "item.scguns.fencer_carabine": "펜서 카빈",
+  "item.scguns.fencer_thumper": "Fencer Thumper",
+  "scguns.desc.fencer_carabine": "Fencer & Sons가 설계한 레버 액션 머스킷입니다. 개머리판 안에 내장된 탄창 덕분에 개척자들이 선호했습니다.",
+  "scguns.desc.fencer_thumper": "A revolving pump action blunderbuss conversion, this prototype paved the path for future shotgun technology.",
+  "subtitle.scguns.bolt_pull": "볼트 당김"
 }

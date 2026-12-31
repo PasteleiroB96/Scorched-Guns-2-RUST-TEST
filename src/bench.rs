@@ -51,6 +51,8 @@ static DEFS: &[Def] = &[
     Def { result: "scguns:doublet", count: 1, blueprint: "scguns:antique_blueprint", needs: [None, None, Some("minecraft:stone"), Some("scguns:stone_gun_barrel"), Some("minecraft:flint"), Some("minecraft:cobblestone"), Some("minecraft:stone"), Some("scguns:stone_gun_barrel"), Some("#minecraft:planks"), Some("#minecraft:planks")] },
     Def { result: "scguns:repeating_musket", count: 1, blueprint: "scguns:antique_blueprint", needs: [Some("scguns:firing_unit"), Some("scguns:gun_parts"), None, None, Some("minecraft:flint"), Some("minecraft:cobblestone"), Some("scguns:stone_gun_barrel"), Some("scguns:stone_gun_barrel"), Some("#minecraft:planks"), Some("scguns:gun_magazine")] },
     Def { result: "scguns:longarm", count: 1, blueprint: "scguns:antique_blueprint", needs: [None, Some("scguns:gun_parts"), None, None, Some("scguns:firing_unit"), Some("scguns:gun_magazine"), Some("scguns:stone_gun_barrel"), None, Some("scguns:gun_grip"), None] },
+    Def { result: "scguns:fencer_carabine", count: 1, blueprint: "scguns:antique_blueprint", needs: [None, None, None, None, Some("scguns:firing_unit"), Some("scguns:gun_parts"), Some("scguns:stone_gun_barrel"), Some("scguns:stone_gun_barrel"), Some("scguns:wooden_stock"), Some("#minecraft:planks")] },
+    Def { result: "scguns:fencer_thumper", count: 1, blueprint: "scguns:antique_blueprint", needs: [Some("scguns:gun_parts"), None, None, None, Some("scguns:firing_unit"), Some("scguns:gun_magazine"), Some("scguns:stone_gun_barrel"), Some("scguns:stone_gun_barrel"), Some("scguns:gun_grip"), Some("#minecraft:planks")] },
 ];
 
 // The recipes the bench knows, for the Antique Blueprint to show.

@@ -1,0 +1,47 @@
+{
+  "type": "rifle",
+  "ammo": "scguns:powder_and_ball",
+  "pierce": 0,
+  "steady": 1.0,
+  "shield": {
+    "wear": 8,
+    "disable_chance": 0.0
+  },
+  "damage": 9.0,
+  "rate": 19,
+  "magazine": 7,
+  "reload": 20,
+  "reload_start": 15,
+  "reload_inserts": [
+    11
+  ],
+  "spread": 0.5,
+  "speed": 5.0,
+  "life": 35,
+  "falloff": {
+    "start": 22.0,
+    "end": 55.0,
+    "min": 0.7
+  },
+  "sounds": {
+    "fire": "scguns:item.carabine.fire",
+    "fire_volume": 2.0,
+    "reload": [
+      [
+        0.4167,
+        "scguns:item.bolt_pull.bolt_pull"
+      ]
+    ],
+    "shot": [
+      [
+        0.25,
+        "scguns:item.lever.lever"
+      ]
+    ]
+  },
+  "muzzle": [
+    0.26,
+    -0.03,
+    0.45
+  ]
+}

@@ -71,5 +71,11 @@
   "subtitle.scguns.mag_out": "Carregador sai",
   "scguns.desc.repeating_musket": "A tentativa de um armeiro de resolver a recarga lenta do mosquete. O mecanismo de manivela era engenhoso, ainda que temperamental.",
   "item.scguns.longarm": "Fencer Longarm",
-  "scguns.desc.longarm": "Um dos primeiros modelos de revólver, o Longarm era o favorito de homens da lei e foras da lei. O equilíbrio entre potência e portabilidade fazia dele uma arma secundária versátil."
+  "scguns.desc.longarm": "Um dos primeiros modelos de revólver, o Longarm era o favorito de homens da lei e foras da lei. O equilíbrio entre potência e portabilidade fazia dele uma arma secundária versátil.",
+  "item.scguns.wooden_stock": "Coronha de Madeira",
+  "item.scguns.fencer_carabine": "Carabina Fencer",
+  "item.scguns.fencer_thumper": "Escopeta Fencer Thumper",
+  "scguns.desc.fencer_carabine": "Um mosquete de alavanca projetado pela Fencer & Sons. Com um carregador interno embutido na coronha, era um favorito entre os homens da fronteira.",
+  "scguns.desc.fencer_thumper": "Uma conversão de bacamarte com tambor e ação de bombeamento, este protótipo abriu caminho para as futuras escopetas.",
+  "subtitle.scguns.bolt_pull": "Bolt Pull"
 }

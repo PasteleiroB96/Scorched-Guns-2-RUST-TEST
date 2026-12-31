@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:planks",
+    "A": "scguns:anthralite_ingot"
+  },
+  "pattern": [
+    "##A",
+    "## "
+  ],
+  "result": {
+    "id": "scguns:wooden_stock",
+    "count": 1
+  }
+}

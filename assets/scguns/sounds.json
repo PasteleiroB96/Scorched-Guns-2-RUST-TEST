@@ -77,5 +77,29 @@
         "name": "scguns:item/scrapper/fire"
       }
     ]
+  },
+  "item.carabine.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns:item/carabine/fire"
+      }
+    ]
+  },
+  "item.bolt_pull.bolt_pull": {
+    "subtitle": "subtitle.scguns.bolt_pull",
+    "sounds": [
+      {
+        "name": "scguns:item/bolt_pull/bolt_pull"
+      }
+    ]
+  },
+  "item.lever.lever": {
+    "subtitle": "subtitle.scguns.mag_in",
+    "sounds": [
+      {
+        "name": "scguns:item/lever/lever"
+      }
+    ]
   }
 }

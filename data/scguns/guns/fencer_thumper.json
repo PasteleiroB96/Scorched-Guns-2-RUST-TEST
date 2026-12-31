@@ -1,0 +1,42 @@
+{
+  "type": "shotgun",
+  "ammo": "scguns:grapeshot",
+  "damage": 16.5,
+  "pellets": 20,
+  "spread": 3.2,
+  "rate": 24,
+  "magazine": 4,
+  "reload": 22,
+  "reload_start": 12,
+  "reload_inserts": [
+    5
+  ],
+  "speed": 5.0,
+  "life": 35,
+  "falloff": {
+    "start": 8.0,
+    "end": 20.0,
+    "min": 0.4
+  },
+  "sounds": {
+    "fire": "scguns:item.blackpowder.fire",
+    "fire_volume": 2.0,
+    "reload": [
+      [
+        0.2083,
+        "scguns:item.bolt_pull.bolt_pull"
+      ]
+    ],
+    "shot": [
+      [
+        0.125,
+        "scguns:item.rack.rack"
+      ]
+    ]
+  },
+  "muzzle": [
+    0.26,
+    -0.04,
+    0.45
+  ]
+}

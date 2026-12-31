@@ -71,5 +71,11 @@
   "subtitle.scguns.mag_out": "Mag Out",
   "scguns.desc.repeating_musket": "A gunsmith's attempt to solve the musket's slow reload. The crank mechanism was ingenious, if temperamental.",
   "item.scguns.longarm": "Fencer Longarm",
-  "scguns.desc.longarm": "An early revolver design, the Longarm was a favorite among lawmen and outlaws alike. Its balance of power and portability made it a versatile sidearm."
+  "scguns.desc.longarm": "An early revolver design, the Longarm was a favorite among lawmen and outlaws alike. Its balance of power and portability made it a versatile sidearm.",
+  "item.scguns.wooden_stock": "Wooden Stock",
+  "item.scguns.fencer_carabine": "Fencer Carabine",
+  "item.scguns.fencer_thumper": "Fencer Thumper",
+  "scguns.desc.fencer_carabine": "A lever action musket designed by Fencer & Sons. With a internal magazine built into its stock, it was a favorite among frontiersmen.",
+  "scguns.desc.fencer_thumper": "A revolving pump action blunderbuss conversion, this prototype paved the path for future shotgun technology.",
+  "subtitle.scguns.bolt_pull": "Bolt Pull"
 }
