@@ -50,5 +50,21 @@
   "desc.scguns.shotgun": "Shotgun",
   "scguns.blueprint.set_recipe": "Задати рецепт",
   "scguns.blueprint.recipe_set": "Рецепт задано",
-  "scguns.hud.reloading": "Перезаряджання..."
+  "scguns.hud.reloading": "Перезаряджання...",
+  "block.scguns.anthralite_ore": "Антралітова Руда",
+  "block.scguns.deepslate_anthralite_ore": "Глибококам'яна Антралітова Руда",
+  "item.scguns.raw_anthralite": "Рудний Антраліт",
+  "item.scguns.anthralite_ingot": "Антралітовий Злиток",
+  "item.scguns.gun_barrel": "Залізне Дуло",
+  "item.scguns.heavy_gun_barrel": "Важке Дуло",
+  "item.scguns.gun_grip": "Ручка Зброї",
+  "item.scguns.gun_magazine": "Магазин",
+  "item.scguns.gun_parts": "Частини Зброї",
+  "item.scguns.firing_unit": "Запал",
+  "item.scguns.small_copper_casing": "Маленька Мідна Гільза",
+  "item.scguns.medium_copper_casing": "Середня Мідна Гільза",
+  "item.scguns.buckshot": "Картеч",
+  "item.scguns.compact_copper_round": "Мала Мідна Куля",
+  "item.scguns.standard_copper_round": "Середня Мідна Куля",
+  "item.scguns.shotgun_shell": "Снаряд дробовика"
 }

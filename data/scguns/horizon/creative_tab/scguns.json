@@ -13,6 +13,22 @@
     "scguns:handcannon",
     "scguns:blunderbuss",
     "scguns:doublet",
-    "scguns:gunpowder_dust"
+    "scguns:gunpowder_dust",
+    "scguns:anthralite_ore",
+    "scguns:deepslate_anthralite_ore",
+    "scguns:raw_anthralite",
+    "scguns:anthralite_ingot",
+    "scguns:gun_barrel",
+    "scguns:heavy_gun_barrel",
+    "scguns:gun_grip",
+    "scguns:gun_magazine",
+    "scguns:gun_parts",
+    "scguns:firing_unit",
+    "scguns:small_copper_casing",
+    "scguns:medium_copper_casing",
+    "scguns:buckshot",
+    "scguns:compact_copper_round",
+    "scguns:standard_copper_round",
+    "scguns:shotgun_shell"
   ]
 }

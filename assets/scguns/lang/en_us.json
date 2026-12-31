@@ -50,5 +50,21 @@
   "desc.scguns.pistol": "Pistol",
   "desc.scguns.rifle": "Rifle",
   "desc.scguns.shotgun": "Shotgun",
-  "scguns.hud.reloading": "Reloading..."
+  "scguns.hud.reloading": "Reloading...",
+  "block.scguns.anthralite_ore": "Anthralite Ore",
+  "block.scguns.deepslate_anthralite_ore": "Deepslate Anthralite Ore",
+  "item.scguns.raw_anthralite": "Raw Anthralite",
+  "item.scguns.anthralite_ingot": "Anthralite Ingot",
+  "item.scguns.gun_barrel": "Gun Barrel",
+  "item.scguns.heavy_gun_barrel": "Heavy Gun Barrel",
+  "item.scguns.gun_grip": "Gun Grip",
+  "item.scguns.gun_magazine": "Gun Magazine",
+  "item.scguns.gun_parts": "Gun Parts",
+  "item.scguns.firing_unit": "Firing Unit",
+  "item.scguns.small_copper_casing": "Small Copper Casing",
+  "item.scguns.medium_copper_casing": "Medium Copper Casing",
+  "item.scguns.buckshot": "Buckshot",
+  "item.scguns.compact_copper_round": "Compact Copper Round",
+  "item.scguns.standard_copper_round": "Standard Copper Round",
+  "item.scguns.shotgun_shell": "Shotgun Shell"
 }

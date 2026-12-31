@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "scguns:anthralite_ingot"
+  },
+  "pattern": [
+    "  A",
+    " A ",
+    "A  "
+  ],
+  "result": {
+    "id": "scguns:gun_barrel",
+    "count": 1
+  }
+}

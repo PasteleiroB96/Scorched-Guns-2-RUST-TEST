@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "#": "#minecraft:planks",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "#N",
+    "# "
+  ],
+  "result": {
+    "id": "scguns:gun_grip",
+    "count": 1
+  }
+}

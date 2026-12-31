@@ -2,7 +2,7 @@
 
 A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecraft Rust Edition, Minecraft 26.4.1).
 
-**Version 1.0.5: the Antique tier.**
+**Version 1.1.0: the Antique tier, plus the Frontier materials.**
 
 ## Features
 
@@ -14,6 +14,7 @@ A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecr
 - Ammo HUD, five death messages, 13 languages.
 - Gun information in the item tooltip.
 - A starter gun and ammo in the bonus chest.
+- Frontier materials (guns coming next): Anthralite ore, gun parts, copper rounds and shotgun shells, all made with vanilla crafting and furnaces.
 - Camera tilt when strafing (mod setting: only with guns, or always) and gun sway when jumping or falling.
 
 ## Controls

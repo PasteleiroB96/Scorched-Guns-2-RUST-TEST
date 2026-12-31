@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "A": "scguns:anthralite_ingot",
+    "I": "minecraft:iron_ingot",
+    "N": "minecraft:iron_nugget"
+  },
+  "pattern": [
+    "  N",
+    " A ",
+    "I  "
+  ],
+  "result": {
+    "id": "scguns:firing_unit",
+    "count": 1
+  }
+}

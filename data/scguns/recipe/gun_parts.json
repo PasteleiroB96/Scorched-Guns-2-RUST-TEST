@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_block",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "scguns:gun_parts",
+    "count": 2
+  }
+}

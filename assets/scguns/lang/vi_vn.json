@@ -50,5 +50,21 @@
   "desc.scguns.shotgun": "Shotgun",
   "scguns.blueprint.set_recipe": "Đặt công thức",
   "scguns.blueprint.recipe_set": "Đã đặt công thức",
-  "scguns.hud.reloading": "Đang nạp đạn..."
+  "scguns.hud.reloading": "Đang nạp đạn...",
+  "block.scguns.anthralite_ore": "Quặng Anthralite",
+  "block.scguns.deepslate_anthralite_ore": "Quặng Anthralite Deepslate",
+  "item.scguns.raw_anthralite": "Anthralite Thô",
+  "item.scguns.anthralite_ingot": "Thỏi Anthralite",
+  "item.scguns.gun_barrel": "Nòng Súng",
+  "item.scguns.heavy_gun_barrel": "Nòng Súng Nặng",
+  "item.scguns.gun_grip": "Tay Cầm Súng",
+  "item.scguns.gun_magazine": "Khay Đạn Súng",
+  "item.scguns.gun_parts": "Bộ Phận Súng",
+  "item.scguns.firing_unit": "Bộ Bắn",
+  "item.scguns.small_copper_casing": "Vỏ Đồng Nhỏ",
+  "item.scguns.medium_copper_casing": "Vỏ Đồng Trung Bình",
+  "item.scguns.buckshot": "Đạn Trứng",
+  "item.scguns.compact_copper_round": "Đạn Đồng Gọn",
+  "item.scguns.standard_copper_round": "Đạn Đồng Tiêu Chuẩn",
+  "item.scguns.shotgun_shell": "Đạn Shotgun"
 }

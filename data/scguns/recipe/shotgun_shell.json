@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "ammo",
+  "ingredients": [
+    "scguns:small_copper_casing",
+    "minecraft:paper",
+    "scguns:buckshot"
+  ],
+  "result": {
+    "id": "scguns:shotgun_shell",
+    "count": 4
+  }
+}

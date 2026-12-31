@@ -50,5 +50,21 @@
   "subtitle.scguns.slap": "Palmada",
   "scguns.blueprint.set_recipe": "Fijar receta",
   "scguns.blueprint.recipe_set": "Receta fijada",
-  "scguns.hud.reloading": "Recargando..."
+  "scguns.hud.reloading": "Recargando...",
+  "block.scguns.anthralite_ore": "Mena de antralita",
+  "block.scguns.deepslate_anthralite_ore": "Mena de antralita de pizarra profunda",
+  "item.scguns.raw_anthralite": "Antralita en bruto",
+  "item.scguns.anthralite_ingot": "Lingote de antralita",
+  "item.scguns.gun_barrel": "Cañón de arma",
+  "item.scguns.heavy_gun_barrel": "Cañón de arma pesado",
+  "item.scguns.gun_grip": "Empuñadura de arma",
+  "item.scguns.gun_magazine": "Cargador de arma",
+  "item.scguns.gun_parts": "Partes de armas",
+  "item.scguns.firing_unit": "Unidad de gatillo",
+  "item.scguns.small_copper_casing": "Casquillo pequeño de cobre",
+  "item.scguns.medium_copper_casing": "Casquillo mediano de cobre",
+  "item.scguns.buckshot": "Perdigones",
+  "item.scguns.compact_copper_round": "Cartucho de cobre compacto",
+  "item.scguns.standard_copper_round": "Cartucho de cobre estándar",
+  "item.scguns.shotgun_shell": "Cartucho de Escopeta"
 }

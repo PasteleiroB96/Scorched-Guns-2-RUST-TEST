@@ -50,5 +50,21 @@
   "desc.scguns.shotgun": "Shotgun",
   "scguns.blueprint.set_recipe": "레시피 설정",
   "scguns.blueprint.recipe_set": "레시피 설정됨",
-  "scguns.hud.reloading": "재장전 중..."
+  "scguns.hud.reloading": "재장전 중...",
+  "block.scguns.anthralite_ore": "앤트랄라이트 광석",
+  "block.scguns.deepslate_anthralite_ore": "심층암 앤트랄라이트 광석",
+  "item.scguns.raw_anthralite": "앤트랄라이트 원석",
+  "item.scguns.anthralite_ingot": "앤트랄라이트 주괴",
+  "item.scguns.gun_barrel": "총열",
+  "item.scguns.heavy_gun_barrel": "중량 총열",
+  "item.scguns.gun_grip": "총기 손잡이",
+  "item.scguns.gun_magazine": "총기 탄창",
+  "item.scguns.gun_parts": "총기 부품",
+  "item.scguns.firing_unit": "발사 장치",
+  "item.scguns.small_copper_casing": "소형 구리 탄피",
+  "item.scguns.medium_copper_casing": "중형 구리 탄피",
+  "item.scguns.buckshot": "벅샷",
+  "item.scguns.compact_copper_round": "소형 구리 탄약",
+  "item.scguns.standard_copper_round": "표준 구리 탄약",
+  "item.scguns.shotgun_shell": "산탄총 탄약"
 }

@@ -50,5 +50,21 @@
   "desc.scguns.pistol": "Pistol",
   "desc.scguns.rifle": "Rifle",
   "desc.scguns.shotgun": "Shotgun",
-  "scguns.hud.reloading": "Recarregando..."
+  "scguns.hud.reloading": "Recarregando...",
+  "block.scguns.anthralite_ore": "Minério de Antralita",
+  "block.scguns.deepslate_anthralite_ore": "Minério de Antralita de Ardósia",
+  "item.scguns.raw_anthralite": "Antralita Bruta",
+  "item.scguns.anthralite_ingot": "Lingote de Antralita",
+  "item.scguns.gun_barrel": "Cano de Arma",
+  "item.scguns.heavy_gun_barrel": "Cano de Arma Pesado",
+  "item.scguns.gun_grip": "Empunhadura",
+  "item.scguns.gun_magazine": "Carregador",
+  "item.scguns.gun_parts": "Peças de Arma",
+  "item.scguns.firing_unit": "Unidade de Disparo",
+  "item.scguns.small_copper_casing": "Cápsula de Cobre Pequena",
+  "item.scguns.medium_copper_casing": "Cápsula de Cobre Média",
+  "item.scguns.buckshot": "Chumbo Grosso",
+  "item.scguns.compact_copper_round": "Bala de Cobre Compacta",
+  "item.scguns.standard_copper_round": "Bala de Cobre Padrão",
+  "item.scguns.shotgun_shell": "Cartucho de Escopeta"
 }

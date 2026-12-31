@@ -1,7 +1,15 @@
 # Changelog
 
+## 1.1.0
+
+Frontier tier, step 1: materials.
+
+- Anthralite ore (stone and deepslate) in the Overworld; smelt or blast it into Anthralite Ingots.
+- Gun parts, copper casings, buckshot, compact and standard copper rounds and shotgun shells, all made in the crafting table. The new ammo has no gun yet.
+
 ## 1.0.5
 
+- Updated to the Horizon Nightly of 2026-12-31 (b7fad5b).
 - Performance: the first person animation no longer copies the bone names every frame.
 - Performance: the vanilla crossbow is looked up once when checking whether an item is a gun.
 

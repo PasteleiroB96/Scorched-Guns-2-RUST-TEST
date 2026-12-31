@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "ammo",
+  "ingredients": [
+    "scguns:medium_copper_casing",
+    "scguns:gunpowder_dust",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "scguns:standard_copper_round",
+    "count": 4
+  }
+}
