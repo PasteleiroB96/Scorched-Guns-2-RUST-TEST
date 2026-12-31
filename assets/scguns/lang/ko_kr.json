@@ -68,5 +68,6 @@
   "item.scguns.standard_copper_round": "표준 구리 탄약",
   "item.scguns.shotgun_shell": "산탄총 탄약",
   "item.scguns.repeating_musket": "연발 머스킷",
-  "subtitle.scguns.mag_out": "탄창 뺌"
+  "subtitle.scguns.mag_out": "탄창 뺌",
+  "scguns.desc.repeating_musket": "머스켓의 느린 재장전 문제를 해결하려는 총제작자의 시도입니다. 변덕스럽기는 하지만 크랭크 메커니즘은 독창적이었습니다."
 }

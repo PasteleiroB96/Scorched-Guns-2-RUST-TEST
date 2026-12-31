@@ -68,5 +68,6 @@
   "item.scguns.standard_copper_round": "Standard Copper Round",
   "item.scguns.shotgun_shell": "Shotgun Shell",
   "item.scguns.repeating_musket": "Repeating Musket",
-  "subtitle.scguns.mag_out": "Mag Out"
+  "subtitle.scguns.mag_out": "Mag Out",
+  "scguns.desc.repeating_musket": "A gunsmith's attempt to solve the musket's slow reload. The crank mechanism was ingenious, if temperamental."
 }

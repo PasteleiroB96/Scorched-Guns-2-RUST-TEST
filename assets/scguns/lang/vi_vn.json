@@ -68,5 +68,6 @@
   "item.scguns.standard_copper_round": "Đạn Đồng Tiêu Chuẩn",
   "item.scguns.shotgun_shell": "Đạn Shotgun",
   "item.scguns.repeating_musket": "Súng Hỏa Mai Tự Động",
-  "subtitle.scguns.mag_out": "Tháo băng đạn"
+  "subtitle.scguns.mag_out": "Tháo băng đạn",
+  "scguns.desc.repeating_musket": "Nỗ lực của một tay súng nhằm giải quyết vấn đề nạp đạn chậm của súng hỏa mai. Cơ chế tay quay rất khéo léo, nếu có tính khí thất thường."
 }

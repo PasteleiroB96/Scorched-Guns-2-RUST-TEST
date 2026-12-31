@@ -68,5 +68,6 @@
   "item.scguns.standard_copper_round": "Медный патрон",
   "item.scguns.shotgun_shell": "Патроны для дробовика",
   "item.scguns.repeating_musket": "Многозарядный мушкет",
-  "subtitle.scguns.mag_out": "Магазин вытащен"
+  "subtitle.scguns.mag_out": "Магазин вытащен",
+  "scguns.desc.repeating_musket": "Попытка оружейника решить проблему медленной перезарядки мушкета. Кривошипный механизм был гениален, хоть и капризен."
 }

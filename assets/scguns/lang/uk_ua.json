@@ -68,5 +68,6 @@
   "item.scguns.standard_copper_round": "Середня Мідна Куля",
   "item.scguns.shotgun_shell": "Снаряд дробовика",
   "item.scguns.repeating_musket": "Магазинний Мушкет",
-  "subtitle.scguns.mag_out": "Магазин вийнято"
+  "subtitle.scguns.mag_out": "Магазин вийнято",
+  "scguns.desc.repeating_musket": "Спроба зброяра вирішити проблему повільного перезаряджання мушкета. Кривошипно-шатунний механізм був геніальним, хоча й темпераментним."
 }

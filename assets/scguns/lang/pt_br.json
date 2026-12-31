@@ -68,5 +68,6 @@
   "item.scguns.standard_copper_round": "Bala de Cobre Padrão",
   "item.scguns.shotgun_shell": "Cartucho de Escopeta",
   "item.scguns.repeating_musket": "Mosquete de Repetição",
-  "subtitle.scguns.mag_out": "Carregador sai"
+  "subtitle.scguns.mag_out": "Carregador sai",
+  "scguns.desc.repeating_musket": "A tentativa de um armeiro de resolver a recarga lenta do mosquete. O mecanismo de manivela era engenhoso, ainda que temperamental."
 }
