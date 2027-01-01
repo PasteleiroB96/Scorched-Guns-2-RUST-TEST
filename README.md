@@ -2,11 +2,11 @@
 
 A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecraft Rust Edition, Minecraft 26.4.1).
 
-**Version 1.4.0: the Antique tier and the first Frontier guns.**
+**Version 1.5.0: the Antique tier and the Frontier guns.**
 
 ## Features
 
-- Twelve guns with 3D models, first person animations and player arms: Flintlock Pistol, Hand Cannon, Musket, Blunderbuss, Doublet, Repeating Musket, Longarm, Fencer Carabine and Fencer Thumper (Antique); Pax, Winnie and Winnie Millend (Frontier).
+- Fifteen guns with 3D models, first person animations and player arms: Flintlock Pistol, Hand Cannon, Musket, Blunderbuss, Doublet, Repeating Musket, Longarm, Fencer Carabine and Fencer Thumper (Antique); Pax, Winnie, Winnie Millend, Callwell, Callwell Conversion and Callwell Terminal (Frontier).
 - Gun Bench and Antique Blueprint; powder and ball, grapeshot and crafting parts.
 - Real bullets flown by the mod: tracers, bullet holes, headshots (1.5x), shields, falloff, `/tick freeze` support.
 - World reactions: fragile blocks break, iron doors can be forced, bells, targets, TNT, water, candles, stalactites.

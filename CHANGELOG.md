@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+
+- New Frontier shotguns: Callwell (2 shots), Callwell Conversion and Callwell Terminal (6 shots), all using shotgun shells.
+
 ## 1.4.0
 
 - Frontier Blueprint (leather and paper), with its own pages.

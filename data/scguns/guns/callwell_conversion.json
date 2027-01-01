@@ -1,0 +1,42 @@
+{
+  "type": "shotgun",
+  "ammo": "scguns:shotgun_shell",
+  "damage": 15.0,
+  "pellets": 20,
+  "spread": 3.7,
+  "rate": 15,
+  "magazine": 6,
+  "reload": 11,
+  "reload_start": 9,
+  "reload_inserts": [
+    4
+  ],
+  "speed": 5.0,
+  "life": 32,
+  "falloff": {
+    "start": 8.0,
+    "end": 20.0,
+    "min": 0.4
+  },
+  "sounds": {
+    "fire": "scguns:item.blackpowder.fire",
+    "fire_volume": 2.0,
+    "reload": [
+      [
+        0.25,
+        "scguns:item.gun_rustle.gun_rustle"
+      ]
+    ],
+    "shot": [
+      [
+        0.375,
+        "scguns:item.lever.lever"
+      ]
+    ]
+  },
+  "muzzle": [
+    0.26,
+    -0.04,
+    0.4
+  ]
+}

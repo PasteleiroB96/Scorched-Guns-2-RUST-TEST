@@ -84,5 +84,11 @@
   "item.scguns.winnie_millend": "Winnie Millend",
   "scguns.desc.pax": "The revolver that tamed the frontier. Reliable, versatile, and deadly in the right hands.",
   "scguns.desc.winnie": "Compact lever action perfection. Fast enough for quick fire, accurate enough for precision work.",
-  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges."
+  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges.",
+  "item.scguns.callwell": "Callwell",
+  "item.scguns.callwell_conversion": "Callwell Conversion",
+  "item.scguns.callwell_terminal": "Callwell Terminal",
+  "scguns.desc.callwell": "The shotgun that defined a generation of hunters. Fast, reliable, and deadly at close range.",
+  "scguns.desc.callwell_conversion": "Cut down for portability without sacrificing the Callwell Co.'s legendary reliability.",
+  "scguns.desc.callwell_terminal": "Extended barrel for serious hunting work. The drum magazine meant never running dry during dangerous hunts."
 }

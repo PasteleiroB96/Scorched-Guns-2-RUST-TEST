@@ -84,5 +84,11 @@
   "item.scguns.winnie_millend": "Winnie Millend",
   "scguns.desc.pax": "Khẩu súng lục đã thuần hóa biên giới. Đáng tin cậy, linh hoạt và nguy hiểm trong tay phải.",
   "scguns.desc.winnie": "Hành động đòn bẩy nhỏ gọn hoàn hảo. Đủ nhanh để bắn nhanh, đủ chính xác để làm việc chính xác.",
-  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges."
+  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges.",
+  "item.scguns.callwell": "Callwell",
+  "item.scguns.callwell_conversion": "Chuyển đổi Callwell",
+  "item.scguns.callwell_terminal": "Trạm Callwell",
+  "scguns.desc.callwell": "Khẩu súng ngắn đã định nghĩa một thế hệ thợ săn. Nhanh chóng, đáng tin cậy và gây chết người ở cự ly gần.",
+  "scguns.desc.callwell_conversion": "Giảm bớt tính di động mà không làm mất đi độ tin cậy huyền thoại của Callwell Co.",
+  "scguns.desc.callwell_terminal": "Thùng mở rộng cho công việc săn bắn nghiêm túc. Tạp chí trống có nghĩa là không bao giờ cạn kiệt trong các cuộc đi săn nguy hiểm."
 }

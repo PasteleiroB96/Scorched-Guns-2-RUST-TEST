@@ -84,5 +84,11 @@
   "item.scguns.winnie_millend": "Winnie Millend",
   "scguns.desc.pax": "Um revólver robusto, companheiro constante de quem vive na fronteira. Seis tiros para manter a paz.",
   "scguns.desc.winnie": "Um rifle de alavanca confiável, o favorito de vaqueiros e caçadores para cobrir grandes distâncias.",
-  "scguns.desc.winnie_millend": "Uma versão reforçada da Winnie, preparada para a munição padrão. Menos tiros, muito mais força."
+  "scguns.desc.winnie_millend": "Uma versão reforçada da Winnie, preparada para a munição padrão. Menos tiros, muito mais força.",
+  "item.scguns.callwell": "Callwell",
+  "item.scguns.callwell_conversion": "Callwell Conversion",
+  "item.scguns.callwell_terminal": "Callwell Terminal",
+  "scguns.desc.callwell": "A espingarda clássica de dois canos. Dois tiros rápidos para resolver qualquer discussão na fronteira.",
+  "scguns.desc.callwell_conversion": "Uma Callwell encurtada e convertida para ação de alavanca. Mais tiros, maior espalhamento.",
+  "scguns.desc.callwell_terminal": "A versão longa da Callwell, com tambor. O ponto final de qualquer confronto."
 }

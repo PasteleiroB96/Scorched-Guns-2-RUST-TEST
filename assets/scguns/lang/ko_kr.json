@@ -84,5 +84,11 @@
   "item.scguns.winnie_millend": "Winnie Millend",
   "scguns.desc.pax": "개척지를 길들인 리볼버. 신뢰할 수 있고 다재다능하며 올바른 손에 있으면 치명적입니다.",
   "scguns.desc.winnie": "컴팩트한 레버액션 완벽. 빠른 사격을 할 수 있을 만큼 빠르고, 정밀한 작업을 할 수 있을 만큼 정확합니다.",
-  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges."
+  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges.",
+  "item.scguns.callwell": "콜웰",
+  "item.scguns.callwell_conversion": "개조 콜웰",
+  "item.scguns.callwell_terminal": "콜웰 터미널",
+  "scguns.desc.callwell": "사냥꾼 세대를 정의한 산탄총. 빠르고 안정적이며 근거리에서 치명적입니다.",
+  "scguns.desc.callwell_conversion": "Callwell Co.의 전설적인 신뢰성을 희생하지 않고 휴대성을 줄였습니다.",
+  "scguns.desc.callwell_terminal": "본격적인 사냥 작업을 위한 확장 배럴. 드럼 매거진은 위험한 사냥 중에 결코 마르지 않는다는 것을 의미했습니다."
 }
