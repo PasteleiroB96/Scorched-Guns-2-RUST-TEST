@@ -90,5 +90,11 @@
   "item.scguns.callwell_terminal": "Callwell Terminal",
   "scguns.desc.callwell": "The shotgun that defined a generation of hunters. Fast, reliable, and deadly at close range.",
   "scguns.desc.callwell_conversion": "Cut down for portability without sacrificing the Callwell Co.'s legendary reliability.",
-  "scguns.desc.callwell_terminal": "Extended barrel for serious hunting work. The drum magazine meant never running dry during dangerous hunts."
+  "scguns.desc.callwell_terminal": "Extended barrel for serious hunting work. The drum magazine meant never running dry during dangerous hunts.",
+  "block.scguns.mechanical_press": "Stamping Press",
+  "container.scguns.mechanical_press": "Stamping Press",
+  "item.scguns.blank_mold": "Blank Mold",
+  "item.scguns.small_casing_mold": "Small Casing Mold",
+  "item.scguns.medium_casing_mold": "Medium Casing Mold",
+  "item.scguns.gun_parts_mold": "Gun Parts Mold"
 }

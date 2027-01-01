@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": "minecraft:cobblestone",
+    "I": "minecraft:furnace",
+    "M": "minecraft:iron_ingot",
+    "X": "minecraft:iron_block"
+  },
+  "pattern": [
+    "QXQ",
+    "MIM",
+    "QQQ"
+  ],
+  "result": {
+    "id": "scguns:mechanical_press",
+    "count": 1
+  }
+}

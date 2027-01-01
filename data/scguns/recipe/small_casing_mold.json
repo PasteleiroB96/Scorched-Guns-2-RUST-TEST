@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "scguns:blank_mold",
+  "result": {
+    "id": "scguns:small_casing_mold",
+    "count": 1
+  }
+}

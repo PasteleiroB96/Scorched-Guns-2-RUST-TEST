@@ -90,5 +90,11 @@
   "item.scguns.callwell_terminal": "Термінал Callwell",
   "scguns.desc.callwell": "Рушниця, яка визначила покоління мисливців. Швидкий, надійний і смертоносний на близькій відстані.",
   "scguns.desc.callwell_conversion": "Скоротіть портативність без шкоди для легендарної надійності Callwell Co.",
-  "scguns.desc.callwell_terminal": "Подовжений ствол для серйозних мисливських робіт. Барабанний магазин ніколи не пересихає під час небезпечного полювання."
+  "scguns.desc.callwell_terminal": "Подовжений ствол для серйозних мисливських робіт. Барабанний магазин ніколи не пересихає під час небезпечного полювання.",
+  "block.scguns.mechanical_press": "Штамповочний Прес",
+  "container.scguns.mechanical_press": "Штамповочний Прес",
+  "item.scguns.blank_mold": "Пуста Форма",
+  "item.scguns.small_casing_mold": "Форма Маленької Гільзи",
+  "item.scguns.medium_casing_mold": "Форма Середньої Гільзи",
+  "item.scguns.gun_parts_mold": "Форма Для Деталей Зброї"
 }

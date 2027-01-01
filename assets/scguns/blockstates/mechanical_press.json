@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "facing=north,open=false": {
+      "model": "scguns:block/mechanical_press"
+    },
+    "facing=north,open=true": {
+      "model": "scguns:block/mechanical_press"
+    },
+    "facing=east,open=false": {
+      "model": "scguns:block/mechanical_press",
+      "y": 90
+    },
+    "facing=east,open=true": {
+      "model": "scguns:block/mechanical_press",
+      "y": 90
+    },
+    "facing=south,open=false": {
+      "model": "scguns:block/mechanical_press",
+      "y": 180
+    },
+    "facing=south,open=true": {
+      "model": "scguns:block/mechanical_press",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "scguns:block/mechanical_press",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "scguns:block/mechanical_press",
+      "y": 270
+    },
+    "facing=up,open=false": {
+      "model": "scguns:block/mechanical_press"
+    },
+    "facing=up,open=true": {
+      "model": "scguns:block/mechanical_press"
+    },
+    "facing=down,open=false": {
+      "model": "scguns:block/mechanical_press"
+    },
+    "facing=down,open=true": {
+      "model": "scguns:block/mechanical_press"
+    }
+  }
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.6.0
+
+- Mechanical Press: burns furnace fuel to make gun parts, copper casings, copper rounds and shotgun shells, with the original amounts and times.
+- Molds: a Blank Mold, cut in the stonecutter into the casing and gun parts molds.
+- Those six items are no longer made in the crafting table.
+
 ## 1.5.0
 
 - New Frontier shotguns: Callwell (2 shots), Callwell Conversion and Callwell Terminal (6 shots), all using shotgun shells.

@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "scguns:anthralite_ore",
-    "scguns:deepslate_anthralite_ore"
+    "scguns:deepslate_anthralite_ore",
+    "scguns:mechanical_press"
   ]
 }

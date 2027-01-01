@@ -2,7 +2,7 @@
 
 A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecraft Rust Edition, Minecraft 26.4.1).
 
-**Version 1.5.0: the Antique tier and the Frontier guns.**
+**Version 1.6.0: the Antique tier, the Frontier guns and the Mechanical Press.**
 
 ## Features
 
@@ -14,7 +14,7 @@ A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecr
 - Ammo HUD, five death messages, 13 languages.
 - Gun information in the item tooltip.
 - A starter gun and ammo in the bonus chest.
-- Frontier materials (guns coming next): Anthralite ore, gun parts, copper rounds and shotgun shells, all made with vanilla crafting and furnaces.
+- Frontier materials: Anthralite ore, gun parts, copper rounds and shotgun shells, made with vanilla crafting, furnaces and the Mechanical Press.
 - Camera tilt when strafing (mod setting: only with guns, or always) and gun sway when jumping or falling.
 
 ## Controls
@@ -71,6 +71,8 @@ A new gun still needs its item and assets. Use the files of an existing gun as a
 The Gun Bench recipes and blueprint pages of the built-in guns are in code (`src/bench.rs`).
 
 Bullet by bullet reload: list in `reload_inserts` the ticks, inside a loop of `reload` ticks, where one round goes in (for example `"reload": 25, "reload_inserts": [8, 18]`). `reload_start` is the time before the loop and `insert_sound` the sound of each round.
+
+The Mechanical Press (`src/press.rs`) holds its own recipe list; it burns furnace fuel.
 
 ## Add ammo
 

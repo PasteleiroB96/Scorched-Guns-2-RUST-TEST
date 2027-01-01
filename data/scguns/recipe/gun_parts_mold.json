@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "scguns:blank_mold",
+  "result": {
+    "id": "scguns:gun_parts_mold",
+    "count": 1
+  }
+}

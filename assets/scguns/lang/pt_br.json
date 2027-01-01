@@ -90,5 +90,11 @@
   "item.scguns.callwell_terminal": "Callwell Terminal",
   "scguns.desc.callwell": "A espingarda clássica de dois canos. Dois tiros rápidos para resolver qualquer discussão na fronteira.",
   "scguns.desc.callwell_conversion": "Uma Callwell encurtada e convertida para ação de alavanca. Mais tiros, maior espalhamento.",
-  "scguns.desc.callwell_terminal": "A versão longa da Callwell, com tambor. O ponto final de qualquer confronto."
+  "scguns.desc.callwell_terminal": "A versão longa da Callwell, com tambor. O ponto final de qualquer confronto.",
+  "block.scguns.mechanical_press": "Prensa Mecânica",
+  "container.scguns.mechanical_press": "Prensa Mecânica",
+  "item.scguns.blank_mold": "Molde em Branco",
+  "item.scguns.small_casing_mold": "Molde de Cápsula Pequena",
+  "item.scguns.medium_casing_mold": "Molde de Cápsula Média",
+  "item.scguns.gun_parts_mold": "Molde de Peças de Arma"
 }

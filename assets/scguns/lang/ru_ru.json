@@ -90,5 +90,11 @@
   "item.scguns.callwell_terminal": "Коллвелл терминальный",
   "scguns.desc.callwell": "Дробовик, определивший поколение охотников. Быстрый, надежный и смертоносный на близкой дистанции.",
   "scguns.desc.callwell_conversion": "Обрезан для портативности без ущерба для легендарной надежности компании «Коллвелл».",
-  "scguns.desc.callwell_terminal": "Удлиненный ствол для серьезной охоты. Барабанный магазин означал, что патроны не кончатся во время опасной охоты."
+  "scguns.desc.callwell_terminal": "Удлиненный ствол для серьезной охоты. Барабанный магазин означал, что патроны не кончатся во время опасной охоты.",
+  "block.scguns.mechanical_press": "Штамповочный пресс",
+  "container.scguns.mechanical_press": "Штамповочный пресс",
+  "item.scguns.blank_mold": "Пустая форма",
+  "item.scguns.small_casing_mold": "Шаблон для маленьких гильз",
+  "item.scguns.medium_casing_mold": "Шаблон для обычных гильз",
+  "item.scguns.gun_parts_mold": "Шаблон для оружейных частей"
 }

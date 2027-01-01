@@ -90,5 +90,11 @@
   "item.scguns.callwell_terminal": "Trạm Callwell",
   "scguns.desc.callwell": "Khẩu súng ngắn đã định nghĩa một thế hệ thợ săn. Nhanh chóng, đáng tin cậy và gây chết người ở cự ly gần.",
   "scguns.desc.callwell_conversion": "Giảm bớt tính di động mà không làm mất đi độ tin cậy huyền thoại của Callwell Co.",
-  "scguns.desc.callwell_terminal": "Thùng mở rộng cho công việc săn bắn nghiêm túc. Tạp chí trống có nghĩa là không bao giờ cạn kiệt trong các cuộc đi săn nguy hiểm."
+  "scguns.desc.callwell_terminal": "Thùng mở rộng cho công việc săn bắn nghiêm túc. Tạp chí trống có nghĩa là không bao giờ cạn kiệt trong các cuộc đi săn nguy hiểm.",
+  "block.scguns.mechanical_press": "Máy Dập",
+  "container.scguns.mechanical_press": "Máy Dập",
+  "item.scguns.blank_mold": "Khuôn Trống",
+  "item.scguns.small_casing_mold": "Khuôn Vỏ Nhỏ",
+  "item.scguns.medium_casing_mold": "Khuôn Vỏ Trung Bình",
+  "item.scguns.gun_parts_mold": "Khuôn Bộ Phận Súng"
 }

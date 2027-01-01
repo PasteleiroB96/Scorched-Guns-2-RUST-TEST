@@ -90,5 +90,11 @@
   "item.scguns.callwell_terminal": "Callwell Definitiva",
   "scguns.desc.callwell": "La escopeta que definió a una generación de cazadores. Rápida, confiable, y mortal a cortas distancias.",
   "scguns.desc.callwell_conversion": "Cortada para una mejor portabilidad sin sacrificar la legendaria fiabilidad del Callwell Terminal.",
-  "scguns.desc.callwell_terminal": "Un cañón extendido para un trabajo serio de caceria. El cargador de tambór significa que nunca quedaras indefenso durante esas cacerias peligrosas."
+  "scguns.desc.callwell_terminal": "Un cañón extendido para un trabajo serio de caceria. El cargador de tambór significa que nunca quedaras indefenso durante esas cacerias peligrosas.",
+  "block.scguns.mechanical_press": "Prensa de estampado",
+  "container.scguns.mechanical_press": "Prensa de estampado",
+  "item.scguns.blank_mold": "Molde liso",
+  "item.scguns.small_casing_mold": "Molde de casquillo pequeño",
+  "item.scguns.medium_casing_mold": "Molde de casquillo mediano",
+  "item.scguns.gun_parts_mold": "Molde de partes de arma"
 }

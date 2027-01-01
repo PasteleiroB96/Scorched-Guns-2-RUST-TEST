@@ -90,5 +90,11 @@
   "item.scguns.callwell_terminal": "콜웰 터미널",
   "scguns.desc.callwell": "사냥꾼 세대를 정의한 산탄총. 빠르고 안정적이며 근거리에서 치명적입니다.",
   "scguns.desc.callwell_conversion": "Callwell Co.의 전설적인 신뢰성을 희생하지 않고 휴대성을 줄였습니다.",
-  "scguns.desc.callwell_terminal": "본격적인 사냥 작업을 위한 확장 배럴. 드럼 매거진은 위험한 사냥 중에 결코 마르지 않는다는 것을 의미했습니다."
+  "scguns.desc.callwell_terminal": "본격적인 사냥 작업을 위한 확장 배럴. 드럼 매거진은 위험한 사냥 중에 결코 마르지 않는다는 것을 의미했습니다.",
+  "block.scguns.mechanical_press": "프레스 기계",
+  "container.scguns.mechanical_press": "프레스 기계",
+  "item.scguns.blank_mold": "빈 주형틀",
+  "item.scguns.small_casing_mold": "소형 탄피 주형틀",
+  "item.scguns.medium_casing_mold": "중형 탄피 주형틀",
+  "item.scguns.gun_parts_mold": "총기 부품 주형틀"
 }

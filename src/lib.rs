@@ -15,6 +15,7 @@ mod locks;
 mod math;
 mod particles;
 mod poses;
+mod press;
 mod sounds;
 
 use mod_api::*;
@@ -291,6 +292,16 @@ impl Hooks for ScGuns {
             )
             .expect("native block entity type");
         let _ = registrar.menu_part(MENU, bench::BenchMenu);
+        let press_block = registrar.block_key(press::PRESS);
+        registrar.block_container(&press_block, press::container());
+        let press_type = registrar
+            .block_entity_type("mechanical_press")
+            .blocks(&[press::PRESS])
+            .build();
+        registrar
+            .block_entity_part(&press_type, press::Press)
+            .expect("native block entity type");
+        let _ = registrar.menu_part(press::PRESS, press::PressMenu);
         for id in BLUEPRINTS {
             let blueprint_item = registrar.item_key(id);
             registrar.item_part(blueprint_item, blueprint::Blueprint);

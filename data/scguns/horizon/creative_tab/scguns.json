@@ -3,6 +3,11 @@
   "icon": "scguns:musket",
   "items": [
     "scguns:gun_bench",
+    "scguns:mechanical_press",
+    "scguns:blank_mold",
+    "scguns:small_casing_mold",
+    "scguns:medium_casing_mold",
+    "scguns:gun_parts_mold",
     "scguns:antique_blueprint",
     "scguns:stone_gun_barrel",
     "scguns:pebbles",
