@@ -104,7 +104,7 @@
   "jei_horizon.info.scguns.standard_copper_round": "Made in the Mechanical Press: Medium Copper Casing + Gunpowder Dust + Iron Nugget makes 1.",
   "jei_horizon.info.scguns.shotgun_shell": "Made in the Mechanical Press: Small Copper Casing + Paper + Buckshot makes 1.",
   "jei_horizon.info.scguns.mechanical_press": "Burns furnace fuel. The ? button on its screen shows all its recipes.",
-  "scguns.desc.compact_copper_round": "A light copper round for the Pax, Winnie and Longarm. They say every pioneer keeps one in his hat, for luck.",
-  "scguns.desc.standard_copper_round": "A longer, heavier copper round made for the Winnie Millend. Hunters swear a single shot is enough.",
-  "scguns.desc.shotgun_shell": "Lead and powder in one shell, for the Callwells. On the frontier, the sound of two going in ends any talk."
+  "scguns.desc.compact_copper_round": "Short and light, it fits in any pioneer's pocket. They say the quick irons of the frontier are hungry for it.",
+  "scguns.desc.standard_copper_round": "Longer and heavier, not every barrel takes it. Hunters save it for the iron that can bear the kick.",
+  "scguns.desc.shotgun_shell": "Lead and powder in one case. Where there is a wide barrel, someone is looking for it. Up close, there is no argument."
 }

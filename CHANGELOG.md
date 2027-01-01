@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.4
+
+- The press silhouette is seen from the other side, and the ammo descriptions give hints instead of naming guns.
+
 ## 1.6.3
 
 - The ammo pages come first in the Frontier Blueprint, on a press sheet, with a diagonal press silhouette and their own descriptions.

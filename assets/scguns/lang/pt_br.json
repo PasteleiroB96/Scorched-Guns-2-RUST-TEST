@@ -104,7 +104,7 @@
   "jei_horizon.info.scguns.standard_copper_round": "Feito na Prensa Mecânica: Cápsula de Cobre Média + Pó de Pólvora + Pepita de Ferro faz 1.",
   "jei_horizon.info.scguns.shotgun_shell": "Feito na Prensa Mecânica: Cápsula de Cobre Pequena + Papel + Chumbo Grosso faz 1.",
   "jei_horizon.info.scguns.mechanical_press": "Usa combustível de fornalha. O botão ? na tela dela mostra todas as receitas.",
-  "scguns.desc.compact_copper_round": "Munição leve de cobre para a Pax, a Winnie e a Longarm. Dizem que todo pioneiro guarda uma no chapéu, por sorte.",
-  "scguns.desc.standard_copper_round": "Bala de cobre mais longa e pesada, feita para a Winnie Millend. Caçadores juram que um tiro dela basta.",
-  "scguns.desc.shotgun_shell": "Chumbo e pólvora num só cartucho, para as Callwell. Na fronteira, ouvir dois entrando no cano encerra conversas."
+  "scguns.desc.compact_copper_round": "Bala curta e leve, que cabe no bolso de qualquer pioneiro. Dizem que as armas ligeiras da fronteira têm fome dela.",
+  "scguns.desc.standard_copper_round": "Mais longa e pesada, não entra em qualquer cano. Caçadores dizem que só a guardam para a arma que aguenta o coice.",
+  "scguns.desc.shotgun_shell": "Chumbo e pólvora num só invólucro. Onde há um cano largo, há quem procure por ela. De perto, não há discussão."
 }
