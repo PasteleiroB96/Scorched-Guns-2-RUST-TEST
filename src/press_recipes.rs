@@ -1,5 +1,5 @@
 // The list of Mechanical Press recipes, and nothing else, so that every reader shows the same ones.
-// Linked to: press (makes them), press_screen (shows them). A future recipe viewer (JEI) page would read it too.
+// Linked to: press (makes them), press_screen and blueprint_screen (show them). A future recipe viewer (JEI) page would read it too.
 
 pub(crate) struct PressRecipe {
     pub(crate) mold: Option<&'static str>,

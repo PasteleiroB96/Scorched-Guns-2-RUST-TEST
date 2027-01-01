@@ -103,5 +103,6 @@
   "jei_horizon.info.scguns.compact_copper_round": "Made in the Mechanical Press: Small Copper Casing + Gunpowder Dust + Iron Nugget makes 1.",
   "jei_horizon.info.scguns.standard_copper_round": "Made in the Mechanical Press: Medium Copper Casing + Gunpowder Dust + Iron Nugget makes 1.",
   "jei_horizon.info.scguns.shotgun_shell": "Made in the Mechanical Press: Small Copper Casing + Paper + Buckshot makes 1.",
-  "jei_horizon.info.scguns.mechanical_press": "Burns furnace fuel. The ? button on its screen shows all its recipes."
+  "jei_horizon.info.scguns.mechanical_press": "Burns furnace fuel. The ? button on its screen shows all its recipes.",
+  "scguns.blueprint.made_in_press": "Made in the Mechanical Press."
 }

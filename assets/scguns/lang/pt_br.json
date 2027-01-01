@@ -103,5 +103,6 @@
   "jei_horizon.info.scguns.compact_copper_round": "Feito na Prensa Mecânica: Cápsula de Cobre Pequena + Pó de Pólvora + Pepita de Ferro faz 1.",
   "jei_horizon.info.scguns.standard_copper_round": "Feito na Prensa Mecânica: Cápsula de Cobre Média + Pó de Pólvora + Pepita de Ferro faz 1.",
   "jei_horizon.info.scguns.shotgun_shell": "Feito na Prensa Mecânica: Cápsula de Cobre Pequena + Papel + Chumbo Grosso faz 1.",
-  "jei_horizon.info.scguns.mechanical_press": "Usa combustível de fornalha. O botão ? na tela dela mostra todas as receitas."
+  "jei_horizon.info.scguns.mechanical_press": "Usa combustível de fornalha. O botão ? na tela dela mostra todas as receitas.",
+  "scguns.blueprint.made_in_press": "Feito na Prensa Mecânica."
 }

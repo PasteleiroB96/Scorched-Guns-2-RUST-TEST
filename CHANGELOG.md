@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.2
+
+- The Frontier Blueprint shows how to make the compact round, the standard round and the shotgun shell, with a press silhouette as a hint.
+
 ## 1.6.1
 
 - Recipe button (`?`) on the Mechanical Press screen, showing its recipes.
