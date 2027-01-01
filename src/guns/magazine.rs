@@ -60,10 +60,21 @@ pub fn reload(cx: &mut dyn IPayloadContext) -> Result<(), String> {
 // Starts the reload if the gun in hand has room, there is ammo in the inventory and the gun is not waiting. The
 // item cooldown (and its bar) lasts the whole reload, which also blocks firing meanwhile.
 pub(super) fn start_reload(host: &mut dyn ServerHost, player: PlayerRef) -> Option<i32> {
+    if let Some(ticks) = start_reload_hand(host, player, false) {
+        return Some(ticks);
+    }
+    // Two pistols: the main one is full (or cannot reload), so the other one.
+    dual::off_gun(host, player)?;
+    start_reload_hand(host, player, true)
+        .map(|ticks| ticks.signum() * (ticks.abs() + dual::OFF_RELOAD))
+}
+
+fn start_reload_hand(host: &mut dyn ServerHost, player: PlayerRef, off: bool) -> Option<i32> {
     let Some(living) = host.living(player.entity()) else {
         return None;
     };
-    let Some(held) = living.hand_item(host, Hand::Main) else {
+    let hand = if off { Hand::Off } else { Hand::Main };
+    let Some(held) = living.hand_item(host, hand) else {
         return None;
     };
     let Some(gun) = gun_for(host, &held) else {
@@ -76,8 +87,10 @@ pub(super) fn start_reload(host: &mut dyn ServerHost, player: PlayerRef) -> Opti
     {
         return None;
     }
-    let Some(slot) = player.selected_slot(host) else {
-        return None;
+    let slot = if off {
+        dual::OFF_SLOT
+    } else {
+        player.selected_slot(host)?
     };
     let uuid = player.uuid();
     if RELOADS.guard().iter().any(|reload| reload.player == uuid) {
@@ -160,12 +173,13 @@ pub(super) fn reload_step(host: &mut dyn ServerHost, reload: &mut Reload) -> boo
     let Some(player) = host.player(reload.player) else {
         return false;
     };
+    let off = reload.slot == dual::OFF_SLOT;
     let same_gun = host
         .living(player.entity())
-        .and_then(|living| living.hand_item(host, Hand::Main))
+        .and_then(|living| living.hand_item(host, hand_of(reload.slot)))
         .and_then(|held| gun_for(host, &held))
         .is_some_and(|gun| gun.id == reload.gun.id);
-    if !same_gun || player.selected_slot(host) != Some(reload.slot) {
+    if !same_gun || (!off && player.selected_slot(host) != Some(reload.slot)) {
         let _ = player.remove_item_cooldown(host, &reload.gun.id);
         return false;
     }
@@ -195,6 +209,15 @@ pub(super) fn reload_step(host: &mut dyn ServerHost, reload: &mut Reload) -> boo
     reload.inserted < reload.rounds
 }
 
+// The hand a reload slot stands for.
+fn hand_of(slot: usize) -> Hand {
+    if slot == dual::OFF_SLOT {
+        Hand::Off
+    } else {
+        Hand::Main
+    }
+}
+
 // Moves up to `most` rounds from the inventory to the gun, without passing the magazine. Returns whether any went in.
 pub(super) fn finish_reload(
     host: &mut dyn ServerHost,
@@ -205,7 +228,7 @@ pub(super) fn finish_reload(
 ) -> bool {
     let Some(held) = host
         .living(player.entity())
-        .and_then(|living| living.hand_item(host, Hand::Main))
+        .and_then(|living| living.hand_item(host, hand_of(slot)))
     else {
         return false;
     };

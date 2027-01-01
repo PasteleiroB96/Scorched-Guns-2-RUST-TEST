@@ -24,7 +24,7 @@ use crate::bullets::{self, Tracer};
 use mod_api::serde_json::{self, Value};
 use mod_api::*;
 use std::collections::{BTreeMap, BTreeSet};
-use std::sync::atomic::{AtomicU64, AtomicBool, AtomicU32, Ordering as AtomicOrdering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, AtomicBool, AtomicU32, Ordering as AtomicOrdering};
 use std::sync::{Arc, Mutex, RwLock};
 use std::time::Instant;
 use crate::locks::{MutexExt, RwLockExt};
@@ -32,6 +32,7 @@ use crate::particles::{muzzle_point, GunParticles, KNOWN};
 use crate::sounds::{due, GunSounds};
 use crate::math::{cross, distance, normalize};
 use self::seen::Seen;
+mod dual;
 
 use self::client::{CLIENT_ITEMS, held_gun, USE_HELD, USE_PRESSED, USE_REPLAY, AIM_DELAY, aiming, track_use, Recoil, RECOIL, RECOIL_CLIMB, RECOIL_HOLD, RECOIL_SNAP, RECOIL_RECOVER, AIM_RECOIL, PENDING_RELOAD, start_reload_clip, LAST_HELD, track_held, PENDING_SHOT, CLICK_AT, SERVER_GOT, SERVER_SPENT, TIMING, PREDICTED, PREDICT_FOR, NEXT_SHOT, predict, predict_tick, start_recoil, SHOT_WINDOW, OWN_EYE, SHOT_WINDOW_TICKS, OWN_FLASH_RANGE, track_eye, apply_recoil, view_bob, BOB_LIMIT, MAIN_SWING, OFF_SWING, goes_in_support_hand, clear_client};
 pub use self::client::{forget_client_items, gun_id, holds_gun, is_aiming, compute_fov_modifier, reloading, recoiled, DELAY_METER, particle_added, render_hand, attack_key, client_tick};

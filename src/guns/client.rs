@@ -63,6 +63,10 @@ pub(super) const AIM_DELAY: u32 = 3;
 // Whether the player is aiming: use (right) button held for AIM_DELAY ticks, no screen open, with one of
 // our guns in the main hand. Returns the gun id.
 pub(super) fn aiming(host: &dyn ClientHost) -> Option<String> {
+    // With a pistol in each hand there is no aiming.
+    if dual::client_off_gun(host).is_some() {
+        return None;
+    }
     if !host.playing() || USE_HELD.load(AtomicOrdering::Relaxed) < AIM_DELAY {
         return None;
     }
@@ -146,14 +150,44 @@ pub fn reloading(ticks: i32) -> Result<(), String> {
 }
 
 pub(super) fn start_reload_clip(host: &dyn ClientHost) {
-    let Some(ticks) = PENDING_RELOAD.guard().take() else {
+    let Some(mut ticks) = PENDING_RELOAD.guard().take() else {
         return;
     };
-    if let Some(gun) = held_gun(host) {
+    let off = ticks.abs() >= dual::OFF_RELOAD;
+    if off {
+        ticks -= ticks.signum() * dual::OFF_RELOAD;
+    }
+    let gun = if off {
+        dual::client_off_gun(host)
+    } else {
+        // With two pistols, ask for the other one when this reload is over.
+        if dual::client_off_gun(host).is_some() {
+            let wait = ticks.unsigned_abs() + if ticks < 0 { 20 } else { 3 };
+            dual::FOLLOW.store(wait, AtomicOrdering::Relaxed);
+        }
+        held_gun(host)
+    };
+    if let Some(gun) = gun {
+        animation::use_hand(usize::from(off));
         if ticks < 0 {
             animation::play_single_reload(&gun, -ticks as f32);
         } else {
             animation::play_clip(&gun, "reload", Some(ticks as f32));
+        }
+        animation::use_hand(0);
+    }
+}
+
+// Counts down to the reload of the second pistol.
+fn follow_reload(host: &mut dyn ClientHost) {
+    let left = dual::FOLLOW.load(AtomicOrdering::Relaxed);
+    if left == 0 {
+        return;
+    }
+    dual::FOLLOW.store(left - 1, AtomicOrdering::Relaxed);
+    if left == 1 && dual::client_off_gun(host).is_some() {
+        if let Some(token) = RELOAD.guard().as_ref() {
+            let _ = token.send(host, &VarInt(0));
         }
     }
 }
@@ -189,6 +223,9 @@ pub fn recoiled(value: i32) -> Result<(), String> {
         *PENDING_SHOT.guard() = Some(value & 1 != 0);
         UNHEARD_SHOT.store(true, AtomicOrdering::Relaxed);
     }
+    dual::SHOT_HAND.store((value >> 1 & 1) as usize, AtomicOrdering::Relaxed);
+    // A shot cancels the reload that was going to follow.
+    dual::FOLLOW.store(0, AtomicOrdering::Relaxed);
     Ok(())
 }
 
@@ -239,12 +276,16 @@ fn play_unheard_shot(host: &mut dyn ClientHost) {
     if !UNHEARD_SHOT.swap(false, AtomicOrdering::Relaxed) {
         return;
     }
-    if let (Some(player), Some(gun)) = (host.local_player(), held_gun(host)) {
+    if let (Some(player), Some(gun)) = (host.local_player(), shot_gun(host)) {
         play_own_shot(host, player, &gun);
     }
 }
 
 pub(super) fn predict(host: &mut dyn ClientHost, aiming: bool) {
+    // Two pistols: the server picks the hand, so the shot shows when it answers.
+    if dual::client_off_gun(host).is_some() {
+        return;
+    }
     if NEXT_SHOT.load(AtomicOrdering::Relaxed) > 0 {
         return;
     }
@@ -296,12 +337,21 @@ pub(super) fn predict_tick(host: &mut dyn ClientHost) {
     }
 }
 
+// The gun that made the last confirmed shot.
+fn shot_gun(host: &dyn ClientHost) -> Option<String> {
+    if dual::SHOT_HAND.load(AtomicOrdering::Relaxed) == 1 {
+        dual::client_off_gun(host)
+    } else {
+        held_gun(host)
+    }
+}
+
 // Adds the gun's recoil to what is still to be applied and starts its kick in hand.
 pub(super) fn start_recoil(host: &dyn ClientHost) {
     let Some(aiming) = PENDING_SHOT.guard().take() else {
         return;
     };
-    let Some(gun) = held_gun(host) else {
+    let Some(gun) = shot_gun(host) else {
         return;
     };
     let (up, side) = animation::camera_kick(&gun);
@@ -323,8 +373,10 @@ pub(super) fn start_recoil(host: &dyn ClientHost) {
     recoil.recover += up * scale * RECOIL_RECOVER;
     recoil.side += drift;
     recoil.hold = RECOIL_HOLD;
+    animation::use_hand(dual::SHOT_HAND.load(AtomicOrdering::Relaxed));
     animation::play_shot(&gun, scale, aiming);
     animation::flash(&gun, random() as f32, random() < 0.5);
+    animation::use_hand(0);
 }
 
 // To hide the shooter's own flash particle in first person (they see the flash drawn on the gun):
@@ -459,10 +511,56 @@ pub(super) fn goes_in_support_hand(host: &dyn ClientHost, gun: &str, stack: &Ite
 
 // The gun in the main hand, first person, every frame: if it is one of ours, the animation engine
 // adds aim and kick to the hand pose.
+// The second pistol, drawn as the mirror of the main one. Returns whether it was drawn.
+fn draw_off_gun(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -> bool {
+    let Some(gun) = dual::client_off_gun(host) else {
+        return false;
+    };
+    if !animation::has_model(&gun) {
+        return false;
+    }
+    let left_handed = host.gui_options().main_hand_left;
+    let partial = event.render.partial;
+    let mut translation = [0.0_f32; 3];
+    let mut rotation = [0.0_f32; 3];
+    animation::apply(
+        &gun,
+        false,
+        left_handed,
+        view_bob(host),
+        partial,
+        &mut translation,
+        &mut rotation,
+    );
+    let hold = animation::hold(&gun, left_handed);
+    for axis in 0..3 {
+        translation[axis] += hold[axis];
+    }
+    translation[0] = -translation[0];
+    rotation[1] = -rotation[1];
+    rotation[2] = -rotation[2];
+    let side = if left_handed { 1.0 } else { -1.0 };
+    let equip = event.render.equip;
+    animation::draw_model(
+        &mut *event.draw,
+        &format!("{gun}{}", animation::MIRROR),
+        translation,
+        rotation,
+        side,
+        equip,
+        partial,
+        host.local_player_arm_skin(),
+        animation::OtherHand::default(),
+    )
+}
+
 pub fn render_hand(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -> Flow {
     if matches!(event.render.hand, Hand::Off) {
         // Off hand: if the main one holds one of our guns, its item sinks while aiming.
         OFF_SWING.store(event.render.swing.to_bits(), AtomicOrdering::Relaxed);
+        if draw_off_gun(host, event) {
+            return Flow::Cancel;
+        }
         if let Some(gun) = held_gun(host) {
             // With a two handed gun the item is drawn in the gun's support hand (below), not on the screen.
             let carried = event.render.stack;
@@ -612,6 +710,7 @@ pub fn client_tick(host: &mut dyn ClientHost) {
     hud::client_tick(host);
     start_recoil(host);
     apply_recoil(host);
+    follow_reload(host);
     if host.consume_click(MOD_ID, RELOAD_KEY) && held_gun(host).is_some() {
         if let Some(token) = RELOAD.guard().as_ref() {
             let _ = token.send(host, &VarInt(0));
@@ -621,6 +720,7 @@ pub fn client_tick(host: &mut dyn ClientHost) {
 
 // Client side of the same, while there is no local player.
 pub(super) fn clear_client() {
+    dual::clear();
     *RECOIL.guard() = Recoil {
         rise: 0.0,
         side: 0.0,

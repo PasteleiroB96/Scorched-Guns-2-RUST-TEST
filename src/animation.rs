@@ -4,7 +4,7 @@
 use mod_api::serde_json::{self, Value};
 use mod_api::*;
 use std::collections::BTreeMap;
-use std::sync::atomic::{AtomicBool, AtomicU32, Ordering as AtomicOrdering};
+use std::sync::atomic::{AtomicUsize, AtomicBool, AtomicU32, Ordering as AtomicOrdering};
 use std::sync::{Arc, Mutex, RwLock};
 use crate::locks::{MutexExt, RwLockExt};
 
@@ -133,6 +133,7 @@ struct LiveFlash {
     age: u32,
     angle: f32,
     mirrored: bool,
+    hand: usize,
 }
 
 const FLASH_TICKS: u32 = 2;
@@ -150,6 +151,7 @@ pub fn flash(gun: &str, roll: f32, mirrored: bool) {
         age: 0,
         angle: roll * 360.0,
         mirrored,
+        hand: HAND.load(AtomicOrdering::Relaxed),
     });
 }
 
@@ -250,7 +252,16 @@ static AIMS: RwLock<BTreeMap<String, Aim>> = RwLock::new(BTreeMap::new());
 static MODELS: RwLock<BTreeMap<String, Model>> = RwLock::new(BTreeMap::new());
 // Clips of each gun, by gun id and then clip name (`shoot`, `aim_shoot`, `draw`, `reload`).
 static CLIPS: RwLock<BTreeMap<String, BTreeMap<String, Clip>>> = RwLock::new(BTreeMap::new());
-static CLIP_PLAY: Mutex<Option<ClipPlay>> = Mutex::new(None);
+// One clip per hand (0: main, 1: the second pistol).
+static CLIP_PLAY: Mutex<[Option<ClipPlay>; 2]> = Mutex::new([None, None]);
+// The hand that `play_clip` and `flash` are about.
+static HAND: AtomicUsize = AtomicUsize::new(0);
+// Suffix of the name of a gun's mirrored model, drawn in the off hand.
+pub const MIRROR: &str = "#off";
+
+pub fn use_hand(hand: usize) {
+    HAND.store(hand.min(1), AtomicOrdering::Relaxed);
+}
 
 // The kick playing: which one, when it started (client ticks) and the pose scale.
 #[derive(Clone, Copy)]
@@ -278,7 +289,7 @@ static TICKS: AtomicU32 = AtomicU32::new(0);
 
 // Stops every running clip, kick and flash (no world on the client). The loaded files stay.
 pub fn stop_all() {
-    *CLIP_PLAY.guard() = None;
+    *CLIP_PLAY.guard() = [None, None];
     *PLAYING.guard() = None;
     *LIVE_FLASH.guard() = None;
 }
@@ -510,7 +521,7 @@ pub fn play_clip(gun: &str, name: &str, ticks: Option<f32>) -> bool {
         Some(ticks) if ticks > 0.0 => clip.length / (ticks / 20.0),
         _ => 1.0,
     };
-    *CLIP_PLAY.guard() = Some(ClipPlay {
+    CLIP_PLAY.guard()[HAND.load(AtomicOrdering::Relaxed)] = Some(ClipPlay {
         gun: gun.to_string(),
         name: name.to_string(),
         start: TICKS.load(AtomicOrdering::Relaxed) as f32,
@@ -523,7 +534,7 @@ pub fn play_clip(gun: &str, name: &str, ticks: Option<f32>) -> bool {
 // Starts a bullet by bullet reload: start, the loop for `loop_ticks` and stop.
 pub fn play_single_reload(gun: &str, loop_ticks: f32) {
     if play_clip(gun, "reload_start", None) {
-        if let Some(play) = CLIP_PLAY.guard().as_mut() {
+        if let Some(play) = CLIP_PLAY.guard()[HAND.load(AtomicOrdering::Relaxed)].as_mut() {
             play.loop_ticks = Some(loop_ticks);
         }
     }
@@ -602,6 +613,7 @@ fn sample(keys: &[Key], time: f32, default: [f32; 3]) -> [f32; 3] {
 fn current_poses<'a>(
     clips: Option<&'a BTreeMap<String, Clip>>,
     gun: &str,
+    hand: usize,
     partial: f32,
 ) -> BTreeMap<&'a str, BonePose> {
     let mut poses = BTreeMap::new();
@@ -612,7 +624,8 @@ fn current_poses<'a>(
     if let Some(idle) = clips.get("idle") {
         add_poses(&mut poses, idle, 0.0);
     }
-    let mut playing = CLIP_PLAY.guard();
+    let mut hands = CLIP_PLAY.guard();
+    let playing = &mut hands[hand];
     let Some(play) = playing.as_mut().filter(|play| play.gun == gun) else {
         return poses;
     };
@@ -869,6 +882,11 @@ pub fn draw_model(
     let Some(model) = models.get(gun) else {
         return false;
     };
+    // A mirrored model plays the gun's own clips, mirrored.
+    let (gun, hand) = match gun.strip_suffix(MIRROR) {
+        Some(gun) => (gun, 1),
+        None => (gun, 0),
+    };
     draw.push();
     draw.translate(translation);
     draw.rotate_about([1.0, 0.0, 0.0], rotation[0], [0.0, 0.0, 0.0]);
@@ -879,7 +897,14 @@ pub fn draw_model(
     draw.translate([-0.5, -0.5, -0.5]);
     // The poses borrow the bone names of the loaded clips, so nothing is copied each frame.
     let clips = CLIPS.read_guard();
-    let poses = current_poses(clips.get(gun), gun, partial);
+    let mut poses = current_poses(clips.get(gun), gun, hand, partial);
+    if hand == 1 {
+        for pose in poses.values_mut() {
+            pose.position[0] = -pose.position[0];
+            pose.rotation[1] = -pose.rotation[1];
+            pose.rotation[2] = -pose.rotation[2];
+        }
+    }
     let mut drew = false;
     for &root in &model.roots {
         drew |= draw_bone(draw, model, &poses, root);
@@ -888,20 +913,26 @@ pub fn draw_model(
         for (name, pivot) in &model.arms {
             for &root in &model.roots {
                 at_bone(draw, model, &poses, root, name, &mut |draw, bone| {
-                    let left = name.starts_with("left");
-                    let hand = if left {
+                    // Mirrored, each arm becomes the other one.
+                    let left = name.starts_with("left") != (hand == 1);
+                    let mut pivot = *pivot;
+                    if hand == 1 {
+                        pivot[0] = -pivot[0];
+                    }
+                    let carried = if left {
                         other_hand
                     } else {
                         OtherHand::default()
                     };
-                    draw_arm(draw, model, bone, *pivot, left, sprite, slim, hand)
+                    draw_arm(draw, model, bone, pivot, left, sprite, slim, carried)
                 });
             }
         }
     }
     // The flash goes last: its full light applies to everything drawn after it.
     if let Some(flash) = &model.flash {
-        if let Some(live) = LIVE_FLASH.guard().as_ref().filter(|live| live.gun == gun) {
+        if let Some(live) = LIVE_FLASH.guard().as_ref().filter(|live| live.gun == gun && live.hand == hand)
+        {
             // Grows from half to full size while it lasts.
             let grow = 0.5 + 0.5 * ((live.age as f32 + partial) / FLASH_TICKS as f32).clamp(0.0, 1.0);
             for &root in &model.roots {
@@ -1130,6 +1161,34 @@ fn draw_bone(
     drew
 }
 
+// The model seen in a mirror (left and right swapped), for the pistol in the off hand. Done on the data, not
+// with a negative scale, so no face is turned inside out.
+fn mirror(model: &Model) -> Model {
+    let mut mirrored = model.clone();
+    for bone in &mut mirrored.bones {
+        bone.pivot[0] = 16.0 - bone.pivot[0];
+        for cube in &mut bone.cubes {
+            (cube.from[0], cube.to[0]) = (16.0 - cube.to[0], 16.0 - cube.from[0]);
+            if let Some(turn) = cube.turn.as_mut() {
+                turn.origin[0] = 16.0 - turn.origin[0];
+                // A turn around x stays; around y or z it goes the other way.
+                if turn.axis[0] == 0.0 {
+                    turn.angle = -turn.angle;
+                }
+            }
+            // West and east trade places, and every picture is flipped.
+            cube.faces.swap(4, 5);
+            for uv in cube.faces.iter_mut().flatten().flatten() {
+                uv.swap(0, 2);
+            }
+        }
+    }
+    if let Some(flash) = mirrored.flash.as_mut() {
+        flash.position[0] = 16.0 - flash.position[0];
+    }
+    mirrored
+}
+
 // Folder reader, registered in lib.rs: loads the animations on every resource reload.
 struct Listener;
 
@@ -1187,6 +1246,11 @@ impl ClientReloadListener for Listener {
         Ok(<dyn ReloadApply>::new(move || {
             *SHOTS.write_guard() = shots;
             *AIMS.write_guard() = aims;
+            let mirrored: Vec<(String, Model)> = models
+                .iter()
+                .map(|(gun, model)| (format!("{gun}{MIRROR}"), mirror(model)))
+                .collect();
+            models.extend(mirrored);
             *MODELS.write_guard() = models;
             *CLIPS.write_guard() = clips;
             crate::guns::forget_client_items();

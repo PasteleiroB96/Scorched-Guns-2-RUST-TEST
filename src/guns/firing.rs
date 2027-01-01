@@ -28,7 +28,9 @@ pub fn fire(aim: i32, cx: &mut dyn IPayloadContext) -> Result<(), String> {
     // The shot happened: tell the shooter so their client applies camera recoil (and whether aiming).
     if shot {
         if let Some(token) = RECOIL_MSG.guard().as_ref() {
-            let _ = token.reply(cx, &VarInt(i32::from(aiming)));
+            // Bit 0: aiming; bit 1: the off hand gun fired.
+            let off = dual::LAST_OFF.guard().contains(&player.uuid());
+            let _ = token.reply(cx, &VarInt(i32::from(aiming) | i32::from(off) << 1));
         }
     }
     Ok(())
@@ -207,6 +209,26 @@ pub(super) fn shoot(host: &mut dyn ServerHost, player: PlayerRef, aiming: bool) 
     let Some(gun) = gun_for(host, &held) else {
         return false;
     };
+    // Two pistols: pick the hand. `other` is the gun left waiting, and whether it can shoot next.
+    let (mut held, mut gun) = (held, gun);
+    let mut off = false;
+    let mut other: Option<(Arc<Gun>, bool)> = None;
+    if let Some((off_gun, off_stack)) = dual::off_gun(host, player) {
+        let endless = player.has_infinite_materials(host) == Some(true);
+        let (use_off, ready) = dual::next_hand(
+            player,
+            endless || loaded(&held) > 0,
+            endless || loaded(&off_stack) > 0,
+        );
+        off = use_off;
+        if off {
+            other = Some((gun.clone(), ready));
+            (held, gun) = (off_stack, off_gun);
+        } else {
+            other = Some((off_gun, ready));
+        }
+    }
+    let aiming = aiming && other.is_none();
     if player.has_item_cooldown(host, &gun.id) != Some(false) {
         return false;
     }
@@ -248,11 +270,18 @@ pub(super) fn shoot(host: &mut dyn ServerHost, player: PlayerRef, aiming: bool) 
     // gun has spread. Shot damage is split evenly. `pos`, further ahead, is where the particles
     // come from.
     let start = [eye[0], eye[1] - 0.1, eye[2]];
-    let pos = [
+    let mut pos = [
         start[0] + look[0] * MUZZLE,
         start[1] + look[1] * MUZZLE,
         start[2] + look[2] * MUZZLE,
     ];
+    // The off hand gun: the same muzzle, on the other side.
+    if off {
+        let right = normalize(cross(look, [0.0, 1.0, 0.0]));
+        for axis in 0..3 {
+            pos[axis] -= right[axis] * 2.0 * gun.particles.muzzle[0];
+        }
+    }
     let muzzle = muzzle_point(pos, look, gun.particles.muzzle);
     let dimension = dimension.to_string();
     let pellets = gun.pellets.clamp(1, MAX_PELLETS);
@@ -293,16 +322,34 @@ pub(super) fn shoot(host: &mut dyn ServerHost, player: PlayerRef, aiming: bool) 
 
     // Only after the shot goes out is the loaded round spent and the gun worn. In Creative the wait
     // follows the gun's magazine; otherwise the wait between shots of a magazine is `rate`.
-    let wait = if creative {
-        next_wait(player.uuid(), &gun)
+    let slot = if off {
+        Some(dual::OFF_SLOT)
     } else {
-        if let (Some(new), Some(slot)) = (with_loaded(&held, rounds - 1, None), player.selected_slot(host)) {
+        player.selected_slot(host)
+    };
+    if !creative {
+        if let (Some(new), Some(slot)) = (with_loaded(&held, rounds - 1, None), slot) {
             let _ = player.set_inventory_slot(host, slot as u32, Some(new));
         }
-        gun.rate
+    }
+    let hand = if off {
+        EquipmentSlot::OffHand
+    } else {
+        EquipmentSlot::MainHand
     };
-    let _ = living.hurt_and_break(host, EquipmentSlot::MainHand, gun.wear);
+    let _ = living.hurt_and_break(host, hand, gun.wear);
+    // With two guns both wait: half the time when the other one shoots next.
+    let wait = match &other {
+        Some((_, true)) => (gun.rate + 1) / 2,
+        Some((_, false)) => gun.rate,
+        None if creative => next_wait(player.uuid(), &gun),
+        None => gun.rate,
+    };
     let _ = player.set_item_cooldown(host, &gun.id, wait);
+    if let Some((waiting, _)) = &other {
+        let _ = player.set_item_cooldown(host, &waiting.id, wait);
+    }
+    dual::remember(player, off);
     // The shooter already heard it on the click.
     let (name, volume) = (gun.sounds.fire(), gun.sounds.fire_volume());
     cue(host, player.entity(), name, volume, 1.0, effects::SHOT_RANGE, true);

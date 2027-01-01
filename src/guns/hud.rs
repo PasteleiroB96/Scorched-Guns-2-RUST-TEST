@@ -19,6 +19,10 @@ pub struct HudInfo {
     pub draw: i32,
     // Item id of the ammo.
     pub ammo: String,
+    // The second pistol, in the off hand: capacity 0 when there is none.
+    pub off_capacity: i32,
+    pub off_total: i32,
+    pub off_ammo: String,
 }
 
 impl PayloadCodec for HudInfo {
@@ -30,6 +34,9 @@ impl PayloadCodec for HudInfo {
         writer.string(&self.ammo);
         writer.finite_f64(self.steady);
         writer.var_int(self.draw);
+        writer.var_int(self.off_capacity);
+        writer.var_int(self.off_total);
+        writer.string(&self.off_ammo);
     }
 
     fn decode(reader: &mut PayloadReader<'_>) -> Result<Self, PayloadDecodeError> {
@@ -41,11 +48,14 @@ impl PayloadCodec for HudInfo {
             ammo: reader.string()?,
             steady: reader.finite_f64()?,
             draw: reader.var_int()?,
+            off_capacity: reader.var_int()?,
+            off_total: reader.var_int()?,
+            off_ammo: reader.string()?,
         })
     }
 
     fn schema(_: &mut Vec<std::any::TypeId>) -> u64 {
-        payload_schema_leaf("scguns:hud/1")
+        payload_schema_leaf("scguns:hud/2")
     }
 }
 
@@ -54,6 +64,7 @@ static ANSWER: Mutex<Option<ToClient<HudInfo>>> = Mutex::new(None);
 // Client side: the last answer, the rounds in the held gun, and the tick counter.
 static INFO: Mutex<Option<HudInfo>> = Mutex::new(None);
 static LOADED: Mutex<Option<i32>> = Mutex::new(None);
+static OFF_LOADED: Mutex<i32> = Mutex::new(0);
 static CLOCK: AtomicU32 = AtomicU32::new(0);
 // Selected slot and how many ticks it has been selected.
 static SLOT: Mutex<(usize, i32)> = Mutex::new((usize::MAX, 0));
@@ -99,7 +110,23 @@ fn gather(host: &mut dyn ServerHost, player: PlayerRef) -> Option<HudInfo> {
         .sum();
     let uuid = player.uuid();
     let reloading = RELOADS.guard().iter().any(|reload| reload.player == uuid);
+    // The second pistol and the ammo carried for it.
+    let (off_capacity, off_total, off_ammo) = match dual::off_gun(host, player) {
+        Some((off, stack)) => {
+            let ammo = ammo::next(host, player, &off, &stack, loaded(&stack))
+                .unwrap_or_else(|| ammo::default_for(&off));
+            let total = ammo::stacks(host, player, &ammo)
+                .iter()
+                .map(|(_, stack)| stack.count() as i32)
+                .sum();
+            (i32::from(off.magazine), total, ammo)
+        }
+        None => (0, 0, String::new()),
+    };
     Some(HudInfo {
+        off_capacity,
+        off_total,
+        off_ammo,
         capacity: i32::from(gun.magazine),
         total,
         reloading,
@@ -111,6 +138,7 @@ fn gather(host: &mut dyn ServerHost, player: PlayerRef) -> Option<HudInfo> {
 }
 
 pub fn received(info: HudInfo) -> Result<(), String> {
+    dual::DUAL.store(info.off_capacity > 0, AtomicOrdering::Relaxed);
     *INFO.guard() = Some(info);
     Ok(())
 }
@@ -135,8 +163,14 @@ pub(super) fn client_tick(host: &mut dyn ClientHost) {
         _ => None,
     };
     *LOADED.guard() = rounds;
+    let off = host
+        .local_player()
+        .and_then(|player| host.living(player.entity()))
+        .and_then(|living| living.hand_item(host, Hand::Off));
+    *OFF_LOADED.guard() = off.map_or(0, |stack| loaded(&stack).max(0));
     if rounds.is_none() {
         *INFO.guard() = None;
+        dual::DUAL.store(false, AtomicOrdering::Relaxed);
     }
     // A slot change is told to the server at once, even to an empty hand: the draw time starts there.
     let due = CLOCK.fetch_add(1, AtomicOrdering::Relaxed) % ASK_EVERY == 0;
@@ -179,11 +213,34 @@ pub fn render(host: &dyn ClientHost, event: &mut RenderGuiPostEvent<'_>) {
     {
         draw.item(item, [x - 20.0, y + 1.0], 16.0);
     }
+    // The off hand gun: the same numbers, mirrored to the left side.
+    if info.off_capacity > 0 {
+        let rounds = *OFF_LOADED.guard();
+        let color = if rounds < 1 { RED } else { WHITE };
+        let top = format!("{rounds} / {}", info.off_capacity);
+        let bottom = if info.infinite {
+            "\u{221e}".to_string()
+        } else {
+            info.off_total.to_string()
+        };
+        let longest = draw.text_width(&top).max(draw.text_width(&bottom));
+        let right = (width * 0.12).max(longest + 4.0);
+        draw.text(&top, [right - draw.text_width(&top), y], color, true);
+        let bottom_x = right - draw.text_width(&bottom);
+        draw.text(&bottom, [bottom_x, y + 10.0], GRAY, true);
+        if let Some(item) = Identifier::parse(&info.off_ammo)
+            .ok()
+            .and_then(|id| host.item_key(&id))
+        {
+            draw.item(item, [right + 4.0, y + 1.0], 16.0);
+        }
+    }
 }
 
 // Forgets what the HUD was showing (no world on the client).
 pub(super) fn clear() {
     *INFO.guard() = None;
     *LOADED.guard() = None;
+    *OFF_LOADED.guard() = 0;
     *SLOT.guard() = (usize::MAX, 0);
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0
+
+- Dual wielding: pistols can be held in both hands. The hands take turns, each with its own ammo counter; R reloads one gun after the other.
+- New gun file field `dual_wield` (`false` forbids it): Flintlock Pistol and Longarm.
+
 ## 1.6.4
 
 - The press silhouette is seen from the other side, and the ammo descriptions give hints instead of naming guns.

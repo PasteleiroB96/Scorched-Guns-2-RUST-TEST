@@ -24,6 +24,8 @@ pub(super) struct Gun {
     pub(super) reload: i32,
     // Bullet by bullet reload: `reload_inserts` are the ticks, inside a loop of `reload` ticks, where one
     // round goes in; `reload_start` comes once before the loop. Empty list: the whole magazine at once.
+    // A pistol that can be paired with another one in the other hand (`"dual_wield": false` forbids it).
+    pub(super) dual: bool,
     pub(super) reload_start: i32,
     pub(super) reload_inserts: Vec<i32>,
     pub(super) insert_sound: String,
@@ -80,6 +82,7 @@ pub(super) fn read_gun(id: &str, json: &Value) -> Gun {
         rate: number("rate", 6.0) as i32,
         magazine: number("magazine", 1.0).clamp(1.0, 255.0) as u8,
         reload: number("reload", 50.0) as i32,
+        dual: json["type"].as_str() == Some("pistol") && json["dual_wield"].as_bool() != Some(false),
         reload_start: number("reload_start", 0.0).clamp(0.0, 1200.0) as i32,
         reload_inserts: inserts(json),
         insert_sound: json["insert_sound"]
