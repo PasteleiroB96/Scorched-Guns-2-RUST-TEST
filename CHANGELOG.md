@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.1
+
+- While a gun reloads, the reloading hand takes what the other hand holds (an item or the second pistol) instead of showing a third hand.
+
 ## 1.7.0
 
 - Dual wielding: pistols can be held in both hands. The hands take turns, each with its own ammo counter; R reloads one gun after the other.

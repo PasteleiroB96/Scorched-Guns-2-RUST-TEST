@@ -531,6 +531,22 @@ pub fn play_clip(gun: &str, name: &str, ticks: Option<f32>) -> bool {
     true
 }
 
+// Whether the reload of `gun` is playing in that hand (0: main, 1: the second pistol).
+pub fn reload_playing(hand: usize, gun: &str) -> bool {
+    CLIP_PLAY.guard()[hand.min(1)]
+        .as_ref()
+        .is_some_and(|play| play.gun == gun && play.name.starts_with("reload"))
+}
+
+// A shot interrupts the reload: both hands go back to their places.
+pub fn stop_reloads() {
+    for play in CLIP_PLAY.guard().iter_mut() {
+        if play.as_ref().is_some_and(|play| play.name.starts_with("reload")) {
+            *play = None;
+        }
+    }
+}
+
 // Starts a bullet by bullet reload: start, the loop for `loop_ticks` and stop.
 pub fn play_single_reload(gun: &str, loop_ticks: f32) {
     if play_clip(gun, "reload_start", None) {
@@ -856,6 +872,8 @@ pub fn has_model(gun: &str) -> bool {
 pub struct OtherHand<'a> {
     pub item: Option<&'a ItemStack>,
     pub swing: f32,
+    // The item is the right hand's (the mirrored off hand gun is reloading and takes the main hand item).
+    pub right: bool,
 }
 
 // How far (blocks, along the arm) and how much (degrees) the arm reaches when interacting.
@@ -919,7 +937,8 @@ pub fn draw_model(
                     if hand == 1 {
                         pivot[0] = -pivot[0];
                     }
-                    let carried = if left {
+                    // The arm that reloads (the original left one, on either side) brings what the other hand holds.
+                    let carried = if name.starts_with("left") {
                         other_hand
                     } else {
                         OtherHand::default()
@@ -1056,12 +1075,17 @@ fn draw_arm(
     // game turns a held item. The arm is stretched unevenly; the item is not.
     if let Some(stack) = hand.item {
         let center = if slim { 0.5 } else { 1.0 };
+        let (center, context) = if hand.right {
+            (-center, ItemDisplayContext::ThirdPersonRightHand)
+        } else {
+            (center, ItemDisplayContext::ThirdPersonLeftHand)
+        };
         draw.push();
         draw.translate([center / 16.0, 8.5 / 16.0, -2.0 / 16.0]);
         draw.scale([1.0, scale[0] / scale[1], scale[0] / scale[2]]);
         draw.rotate_about([1.0, 0.0, 0.0], -90.0, [0.0; 3]);
         draw.rotate_about([0.0, 1.0, 0.0], 180.0, [0.0; 3]);
-        draw.item(stack, ItemDisplayContext::ThirdPersonLeftHand, None, 0);
+        draw.item(stack, context, None, 0);
         draw.pop();
     }
     // The player arm box, in texels, as in the game's model.

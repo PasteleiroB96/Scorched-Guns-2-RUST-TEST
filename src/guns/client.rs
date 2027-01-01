@@ -373,6 +373,7 @@ pub(super) fn start_recoil(host: &dyn ClientHost) {
     recoil.recover += up * scale * RECOIL_RECOVER;
     recoil.side += drift;
     recoil.hold = RECOIL_HOLD;
+    animation::stop_reloads();
     animation::use_hand(dual::SHOT_HAND.load(AtomicOrdering::Relaxed));
     animation::play_shot(&gun, scale, aiming);
     animation::flash(&gun, random() as f32, random() < 0.5);
@@ -541,6 +542,19 @@ fn draw_off_gun(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -> b
     rotation[2] = -rotation[2];
     let side = if left_handed { 1.0 } else { -1.0 };
     let equip = event.render.equip;
+    // While it reloads, its free hand is the main one, still holding its pistol.
+    let main = animation::reload_playing(1, &gun)
+        .then(|| {
+            host.local_player()
+                .and_then(|player| host.living(player.entity()))
+                .and_then(|living| living.hand_item(host, Hand::Main))
+        })
+        .flatten();
+    let other_hand = animation::OtherHand {
+        item: main.as_ref(),
+        swing: 0.0,
+        right: true,
+    };
     animation::draw_model(
         &mut *event.draw,
         &format!("{gun}{}", animation::MIRROR),
@@ -550,7 +564,7 @@ fn draw_off_gun(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -> b
         equip,
         partial,
         host.local_player_arm_skin(),
-        animation::OtherHand::default(),
+        other_hand,
     )
 }
 
@@ -558,6 +572,12 @@ pub fn render_hand(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -
     if matches!(event.render.hand, Hand::Off) {
         // Off hand: if the main one holds one of our guns, its item sinks while aiming.
         OFF_SWING.store(event.render.swing.to_bits(), AtomicOrdering::Relaxed);
+        // The main gun is reloading: its support hand has what this one held.
+        if held_gun(host)
+            .is_some_and(|gun| animation::has_model(&gun) && animation::reload_playing(0, &gun))
+        {
+            return Flow::Cancel;
+        }
         if draw_off_gun(host, event) {
             return Flow::Cancel;
         }
@@ -592,10 +612,17 @@ pub fn render_hand(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -
         .local_player()
         .and_then(|player| host.living(player.entity()))
         .and_then(|living| living.hand_item(host, Hand::Off))
-        .filter(|stack| goes_in_support_hand(host, &gun, stack));
+        .filter(|stack| {
+            goes_in_support_hand(host, &gun, stack) || animation::reload_playing(0, &gun)
+        });
+    // The second pistol is reloading: this hand went there with its gun.
+    if dual::client_off_gun(host).is_some_and(|off| animation::reload_playing(1, &off)) {
+        return Flow::Cancel;
+    }
     let other_hand = animation::OtherHand {
         item: carried.as_ref(),
         swing: event.render.swing.max(off_swing),
+        right: false,
     };
     let is_aiming = aiming(host).is_some();
     let left_handed = host.gui_options().main_hand_left;
