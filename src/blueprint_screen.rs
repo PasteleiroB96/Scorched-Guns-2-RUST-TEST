@@ -1,5 +1,6 @@
 // Client screen of the blueprint: recipe pages with the name and description of each gun (from the lang files).
-// After the guns, the Frontier Blueprint has pages that only show how the Mechanical Press makes the ammo.
+// Before its guns, the Frontier Blueprint has pages that only show how the Mechanical Press makes the ammo,
+// on a sheet of their own (blueprint_press.png).
 // Linked to: blueprint (sends the chosen page to the server), bench (gun recipes), press_recipes (ammo).
 
 use crate::bench;
@@ -28,8 +29,12 @@ const DESCRIPTION_LINES: usize = 6;
 const AMMO_BLUEPRINT: &str = "scguns:frontier_blueprint";
 // The Mechanical Press silhouette on those pages: where it goes on the sheet and its size.
 const HINT: &str = "scguns:gui/press_hint";
-const HINT_AT: [f32; 2] = [86.0, 53.0];
-const HINT_SIZE: [f32; 2] = [16.0, 17.0];
+const HINT_AT: [f32; 2] = [24.0, 40.0];
+const HINT_SIZE: [f32; 2] = [27.0, 27.0];
+// The press sheet and where its slots are: three inputs and the result.
+const PRESS_PAPER: &str = "scguns:gui/blueprint_press";
+const PRESS_INPUTS: [[f32; 2]; 3] = [[40.0, 17.0], [58.0, 17.0], [76.0, 17.0]];
+const PRESS_RESULT: [f32; 2] = [128.0, 17.0];
 
 #[derive(Clone, Copy)]
 struct Layout {
@@ -113,7 +118,7 @@ fn ammo() -> impl Iterator<Item = &'static PressRecipe> {
     RECIPES.iter().filter(|recipe| recipe.mold.is_none())
 }
 
-// Pages are numbered with the gun recipes first, then the ammo.
+// Pages are numbered with the gun recipes first, then the ammo. The arrows follow `order`, not the numbers.
 fn page_count() -> usize {
     bench::defs().len() + ammo().count()
 }
@@ -124,11 +129,27 @@ fn blueprint_of(page: usize) -> &'static str {
         .map_or(AMMO_BLUEPRINT, |def| def.blueprint)
 }
 
+// The pages in the order the arrows turn them: Antique guns, then the ammo, then the Frontier guns.
+fn order() -> Vec<usize> {
+    let guns = bench::defs().len();
+    let mut pages: Vec<usize> = (0..guns)
+        .filter(|page| blueprint_of(*page) != AMMO_BLUEPRINT)
+        .collect();
+    pages.extend(guns..page_count());
+    pages.extend((0..guns).filter(|page| blueprint_of(*page) == AMMO_BLUEPRINT));
+    pages
+}
+
 // Opens the screen at the page of the recipe the blueprint already holds (or the first).
 pub fn open(host: &mut dyn ClientHost, page: usize, set: Option<usize>) {
     {
         let mut state = STATE.guard();
-        state.page = page;
+        // With no recipe set, the Frontier Blueprint opens on its first page: the ammo.
+        state.page = if set.is_none() && blueprint_of(page) == AMMO_BLUEPRINT {
+            bench::defs().len()
+        } else {
+            page
+        };
         state.set = set;
         state.send = None;
         state.close = false;
@@ -177,48 +198,48 @@ pub fn draw(host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
     let pressed_ammo = ammo().nth(page.wrapping_sub(bench::defs().len()));
 
     event.draw.fill([0.0, 0.0, width, height], 0x40000000);
+    let paper = if def.is_some() { PAPER } else { PRESS_PAPER };
     if !event
         .draw
-        .sprite(PAPER, PAPER_SRC, [ox + 16.0, oy + 3.0, 155.0, 177.0], None)
+        .sprite(paper, PAPER_SRC, [ox + 16.0, oy + 3.0, 155.0, 177.0], None)
     {
         event.draw.fill([ox + 16.0, oy + 3.0, 155.0, 177.0], 0xFFB2DFFF);
     }
 
     // The ingredient grid, the blueprint and the result.
-    let mut ingredients: Vec<(usize, &str)> = Vec::new();
+    let mut ingredients: Vec<([f32; 2], &str)> = Vec::new();
     if let Some(def) = def {
         for (i, need) in def.needs.iter().enumerate() {
             if let Some(id) = need {
-                ingredients.push((i, crate::blueprint::display_id(id)));
+                ingredients.push((bench::SLOT_POS[i], crate::blueprint::display_id(id)));
             }
         }
     } else if let Some(recipe) = pressed_ammo {
-        ingredients.extend(recipe.inputs.iter().copied().enumerate());
+        ingredients.extend(PRESS_INPUTS.into_iter().zip(recipe.inputs.iter().copied()));
     }
-    for (slot, id) in ingredients {
-        icon(host, event, layout.origin, bench::SLOT_POS[slot], id, 1);
+    for (at, id) in ingredients {
+        icon(host, event, layout.origin, at, id, 1);
     }
     let (result, count) = match (def, pressed_ammo) {
         (Some(def), _) => (def.result, def.count),
         (None, Some(recipe)) => (recipe.result, recipe.count),
         (None, None) => return,
     };
-    icon(
-        host,
-        event,
-        layout.origin,
-        bench::SLOT_POS[BLUEPRINT_AT],
-        blueprint_of(page),
-        1,
-    );
-    icon(
-        host,
-        event,
-        layout.origin,
-        bench::SLOT_POS[RESULT_AT],
-        result,
-        count,
-    );
+    // The press sheet has no blueprint slot.
+    let result_at = if def.is_some() {
+        icon(
+            host,
+            event,
+            layout.origin,
+            bench::SLOT_POS[BLUEPRINT_AT],
+            blueprint_of(page),
+            1,
+        );
+        bench::SLOT_POS[RESULT_AT]
+    } else {
+        PRESS_RESULT
+    };
+    icon(host, event, layout.origin, result_at, result, count);
     // The hint that this one is made somewhere else.
     if def.is_none() {
         let _ = event.draw.sprite(
@@ -230,10 +251,7 @@ pub fn draw(host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
     }
 
     // The name (above the line on the sheet) and the description, wrapped in lines.
-    let (name, mut description) = info(host, result);
-    if def.is_none() {
-        description = tr(host, "scguns.blueprint.made_in_press");
-    }
+    let (name, description) = info(host, result);
     event
         .draw
         .text(&name, [ox + 28.0, oy + 77.0], TEXT_COLOR, false);
@@ -307,11 +325,15 @@ pub fn draw(host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
 
 // The next (or previous) page of the same blueprint as `page`.
 fn turned(page: usize, forward: bool) -> usize {
-    let count = page_count();
-    (1..=count)
-        .map(|step| (page + if forward { step } else { count - step }) % count)
-        .find(|other| blueprint_of(*other) == blueprint_of(page))
-        .unwrap_or(page)
+    let own: Vec<usize> = order()
+        .into_iter()
+        .filter(|other| blueprint_of(*other) == blueprint_of(page))
+        .collect();
+    let Some(at) = own.iter().position(|other| *other == page) else {
+        return page;
+    };
+    let step = if forward { 1 } else { own.len() - 1 };
+    own[(at + step) % own.len()]
 }
 
 // A click on the screen: previous page, next, Set recipe or Done. Every click is consumed.

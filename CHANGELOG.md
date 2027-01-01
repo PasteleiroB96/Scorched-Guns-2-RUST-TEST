@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.3
+
+- The ammo pages come first in the Frontier Blueprint, on a press sheet, with a diagonal press silhouette and their own descriptions.
+
 ## 1.6.2
 
 - The Frontier Blueprint shows how to make the compact round, the standard round and the shotgun shell, with a press silhouette as a hint.
