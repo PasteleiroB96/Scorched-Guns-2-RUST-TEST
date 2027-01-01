@@ -1,4 +1,4 @@
-// The Antique Blueprint item: stores the chosen recipe inside the item. Also `stored_data`, the helper that reads the
+// The blueprint items (Antique and Frontier): stores the chosen recipe inside the item. Also `stored_data`, the helper that reads the
 // custom data of any item. Linked to: blueprint_screen, bench, guns/data, guns/ammo, guns/mobs (they use
 // `stored_data`).
 
@@ -17,14 +17,31 @@ impl ItemPart for Blueprint {
         // The screen opens on the client, only with the blueprint in the main hand (the recipe is stored there).
         if let HostSide::Client(host) = host {
             if !matches!(event.hand, Hand::Off) {
-                // The page of the recipe the blueprint already holds (or the first).
-                let set = active(&event.stack)
-                    .and_then(|id| bench::defs().iter().position(|def| def.result == id));
-                crate::blueprint_screen::open(host, set.unwrap_or(0), set);
+                // The page of the recipe the blueprint already holds, or the first of its own recipes.
+                let held = event.stack.item();
+                let own = |def: &bench::Def| item_of(host, def.blueprint) == Some(held);
+                let set = active(&event.stack).and_then(|id| {
+                    bench::defs()
+                        .iter()
+                        .position(|def| def.result == id && own(def))
+                });
+                let first = bench::defs().iter().position(own).unwrap_or(0);
+                crate::blueprint_screen::open(host, set.unwrap_or(first), set);
             }
         }
         Some(InteractionResult::Consume)
     }
+}
+
+fn item_of(host: &dyn Host, id: &str) -> Option<ItemKey> {
+    Identifier::parse(id).ok().and_then(|id| host.item_key(&id))
+}
+
+// Whether the item is one of the blueprints.
+pub(crate) fn is_blueprint(host: &dyn Host, item: ItemKey) -> bool {
+    crate::BLUEPRINTS
+        .iter()
+        .any(|id| item_of(host, id) == Some(item))
 }
 
 // The recipe stored in the item, if any: the result id (scguns:musket).
@@ -48,7 +65,7 @@ pub(crate) fn display_id(id: &str) -> &str {
     }
 }
 
-// Message from the Antique Blueprint screen: the player asks to store the recipe of page `page` in the blueprint
+// Message from the blueprint screen: the player asks to store the recipe of page `page` in the blueprint
 // held in the main hand. The server checks everything and does not trust what arrived.
 pub fn received(page: i32, cx: &mut dyn IPayloadContext) -> Result<(), String> {
     let player = cx.player().map_err(|_| "no player".to_string())?;
@@ -70,10 +87,8 @@ fn set_recipe(host: &mut dyn ServerHost, player: PlayerRef, page: usize) {
     .stack(host) else {
         return;
     };
-    let blueprint = Identifier::parse(crate::BLUEPRINT)
-        .ok()
-        .and_then(|id| host.item_key(&id));
-    if blueprint != Some(held.item()) {
+    // Each blueprint only takes its own recipes.
+    if item_of(host, def.blueprint) != Some(held.item()) {
         return;
     }
     if save(host, player, &held, def.result) {

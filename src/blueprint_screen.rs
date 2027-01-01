@@ -258,6 +258,16 @@ pub fn draw(host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
     }
 }
 
+// The next (or previous) page of the same blueprint as `page`.
+fn turned(page: usize, forward: bool) -> usize {
+    let defs = bench::defs();
+    let count = defs.len();
+    (1..=count)
+        .map(|step| (page + if forward { step } else { count - step }) % count)
+        .find(|other| defs[*other].blueprint == defs[page].blueprint)
+        .unwrap_or(page)
+}
+
 // A click on the screen: previous page, next, Set recipe or Done. Every click is consumed.
 pub fn pressed(host: &dyn ClientHost, event: &mut ScreenMouseButtonPressedPreEvent<'_>) -> Flow {
     if host.mod_screen() != Some(MOD_ID) {
@@ -269,10 +279,10 @@ pub fn pressed(host: &dyn ClientHost, event: &mut ScreenMouseButtonPressedPreEve
         let mut state = STATE.guard();
         if let Some(layout) = state.layout {
             if inside(mouse, layout.prev) {
-                state.page = (state.page + count - 1) % count;
+                state.page = turned(state.page.min(count - 1), false);
                 page_turn(host);
             } else if inside(mouse, layout.next) {
-                state.page = (state.page + 1) % count;
+                state.page = turned(state.page.min(count - 1), true);
                 page_turn(host);
             } else if inside(mouse, layout.set) {
                 let page = state.page.min(count - 1);

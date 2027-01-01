@@ -101,5 +101,13 @@
         "name": "scguns:item/lever/lever"
       }
     ]
+  },
+  "item.iron_pistol.fire": {
+    "subtitle": "subtitle.scguns.fire",
+    "sounds": [
+      {
+        "name": "scguns:item/iron_pistol/fire"
+      }
+    ]
   }
 }

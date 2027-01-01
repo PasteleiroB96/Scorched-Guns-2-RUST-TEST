@@ -1,0 +1,45 @@
+{
+  "type": "pistol",
+  "ammo": "scguns:compact_copper_round",
+  "damage": 7.5,
+  "rate": 13,
+  "magazine": 6,
+  "reload": 13,
+  "reload_start": 10,
+  "reload_inserts": [
+    1
+  ],
+  "spread": 3.0,
+  "speed": 5.0,
+  "life": 35,
+  "falloff": {
+    "start": 15.0,
+    "end": 37.5,
+    "min": 0.45
+  },
+  "muzzle": [
+    0.27,
+    -0.03,
+    0.3
+  ],
+  "sounds": {
+    "fire": "scguns:item.iron_pistol.fire",
+    "fire_volume": 2.0,
+    "reload": [
+      [
+        0.125,
+        "scguns:item.gun_rustle.gun_rustle"
+      ],
+      [
+        0.375,
+        "scguns:item.mag_out.mag_out"
+      ]
+    ],
+    "shot": [
+      [
+        0.375,
+        "scguns:item.mag_in.mag_in"
+      ]
+    ]
+  }
+}

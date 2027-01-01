@@ -1,0 +1,47 @@
+{
+  "type": "rifle",
+  "pierce": 0,
+  "steady": 1.0,
+  "shield": {
+    "wear": 8,
+    "disable_chance": 0.0
+  },
+  "muzzle": [
+    0.26,
+    -0.03,
+    0.45
+  ],
+  "ammo": "scguns:compact_copper_round",
+  "damage": 8.0,
+  "rate": 12,
+  "magazine": 8,
+  "reload": 12,
+  "reload_start": 8,
+  "reload_inserts": [
+    6
+  ],
+  "spread": 0.5,
+  "speed": 6.0,
+  "life": 50,
+  "falloff": {
+    "start": 22.0,
+    "end": 55.0,
+    "min": 0.7
+  },
+  "sounds": {
+    "fire": "scguns:item.blackpowder.fire",
+    "fire_volume": 2.0,
+    "reload": [
+      [
+        0.125,
+        "scguns:item.gun_rustle.gun_rustle"
+      ]
+    ],
+    "shot": [
+      [
+        0.2917,
+        "scguns:item.lever.lever"
+      ]
+    ]
+  }
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0
+
+- Frontier Blueprint (leather and paper), with its own pages.
+- First Frontier guns: Pax (6 shot revolver), Winnie (8 shot lever rifle) and Winnie Millend (6 shots, standard copper rounds).
+
 ## 1.3.0
 
 - New Antique guns: Fencer Carabine (7 shots) and Fencer Thumper (4 shots, grapeshot), both reloaded one round at a time.

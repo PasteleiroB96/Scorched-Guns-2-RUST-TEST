@@ -53,9 +53,12 @@ static DEFS: &[Def] = &[
     Def { result: "scguns:longarm", count: 1, blueprint: "scguns:antique_blueprint", needs: [None, Some("scguns:gun_parts"), None, None, Some("scguns:firing_unit"), Some("scguns:gun_magazine"), Some("scguns:stone_gun_barrel"), None, Some("scguns:gun_grip"), None] },
     Def { result: "scguns:fencer_carabine", count: 1, blueprint: "scguns:antique_blueprint", needs: [None, None, None, None, Some("scguns:firing_unit"), Some("scguns:gun_parts"), Some("scguns:stone_gun_barrel"), Some("scguns:stone_gun_barrel"), Some("scguns:wooden_stock"), Some("#minecraft:planks")] },
     Def { result: "scguns:fencer_thumper", count: 1, blueprint: "scguns:antique_blueprint", needs: [Some("scguns:gun_parts"), None, None, None, Some("scguns:firing_unit"), Some("scguns:gun_magazine"), Some("scguns:stone_gun_barrel"), Some("scguns:stone_gun_barrel"), Some("scguns:gun_grip"), Some("#minecraft:planks")] },
+    Def { result: "scguns:pax", count: 1, blueprint: "scguns:frontier_blueprint", needs: [Some("minecraft:iron_ingot"), Some("scguns:gun_parts"), None, None, Some("scguns:firing_unit"), Some("scguns:gun_magazine"), Some("scguns:gun_barrel"), None, Some("scguns:gun_grip"), Some("#minecraft:planks")] },
+    Def { result: "scguns:winnie", count: 1, blueprint: "scguns:frontier_blueprint", needs: [Some("#minecraft:planks"), None, None, None, Some("scguns:firing_unit"), Some("scguns:gun_parts"), Some("minecraft:iron_ingot"), Some("scguns:gun_barrel"), Some("scguns:gun_grip"), Some("#minecraft:planks")] },
+    Def { result: "scguns:winnie_millend", count: 1, blueprint: "scguns:frontier_blueprint", needs: [Some("#minecraft:planks"), Some("minecraft:iron_ingot"), None, None, Some("scguns:firing_unit"), Some("scguns:gun_parts"), Some("scguns:gun_barrel"), Some("scguns:gun_barrel"), Some("scguns:gun_grip"), Some("#minecraft:planks")] },
 ];
 
-// The recipes the bench knows, for the Antique Blueprint to show.
+// The recipes the bench knows, for the blueprints to show (each one only its own).
 pub(crate) fn defs() -> &'static [Def] {
     DEFS
 }
@@ -225,8 +228,8 @@ impl BlockEntityPart for GunBench {
     }
 }
 
-// The blueprint slot only takes the Antique blueprint (the only one for now), and the ingredient slots
-// refuse it. So Shift+click sends the blueprint to its own slot, not to the first free one.
+// The blueprint slot only takes a blueprint (Antique or Frontier), and the ingredient slots refuse them. So
+// Shift+click sends the blueprint to its own slot, not to the first free one.
 pub struct BenchMenu;
 
 #[mod_api::horizon_part]
@@ -235,10 +238,7 @@ impl MenuPart for BenchMenu {
         if event.container != MenuContainer::Main || event.slot > BLUEPRINT {
             return;
         }
-        let blueprint = Identifier::parse(crate::BLUEPRINT)
-            .ok()
-            .and_then(|id| host.item_key(&id));
-        let is_blueprint = blueprint == Some(event.stack.item());
+        let is_blueprint = crate::blueprint::is_blueprint(host, event.stack.item());
         if event.slot == BLUEPRINT {
             event.may_place &= is_blueprint;
         } else if event.slot < INPUTS {

@@ -77,5 +77,12 @@
   "item.scguns.fencer_thumper": "Thumper Fencer",
   "scguns.desc.fencer_carabine": "Un mosquete con acción de palanca diseñado por Fencer e Hijos. Con un cargador interno construido dentro de la culata, era un favorito entre los fronterizos.",
   "scguns.desc.fencer_thumper": "Una conversión rotativa con acción de bombeo de un trabuco, Este prototipo marco el camino para la futura tecnología de las escopetas.",
-  "subtitle.scguns.bolt_pull": "Tirar del cerrojo"
+  "subtitle.scguns.bolt_pull": "Tirar del cerrojo",
+  "item.scguns.frontier_blueprint": "Plano fronterizo",
+  "item.scguns.pax": "Pax",
+  "item.scguns.winnie": "Winnie",
+  "item.scguns.winnie_millend": "Winnie Milenaria",
+  "scguns.desc.pax": "The revolver that tamed the frontier. Reliable, versatile, and deadly in the right hands.",
+  "scguns.desc.winnie": "Compact lever action perfection. Fast enough for quick fire, accurate enough for precision work.",
+  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges."
 }

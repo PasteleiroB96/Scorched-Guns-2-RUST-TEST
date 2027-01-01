@@ -21,7 +21,7 @@ use mod_api::*;
 
 pub const BENCH: &str = "scguns:gun_bench";
 pub const MENU: &str = "scguns:gun_bench";
-pub const BLUEPRINT: &str = "scguns:antique_blueprint";
+pub const BLUEPRINTS: [&str; 2] = ["scguns:antique_blueprint", "scguns:frontier_blueprint"];
 
 #[derive(Default)]
 struct ScGuns {
@@ -44,7 +44,7 @@ impl Hooks for ScGuns {
         guns::clear_world();
     }
 
-    // The Antique Blueprint's own screen: drawing, clicks and closing on "Done".
+    // The blueprints' own screen: drawing, clicks and closing on "Done".
     fn screen_render_post(&self, host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
         blueprint_screen::draw(host, event);
     }
@@ -216,7 +216,7 @@ impl Hooks for ScGuns {
             SettingSpec::toggle(guns::DELAY_METER, "Delay meter", false)
                 .tooltip("Shows, after each shot, how long the server took to answer"),
         );
-        // Message of the "Set recipe" button of the Antique Blueprint screen (client to server).
+        // Message of the "Set recipe" button of the blueprint screen (client to server).
         // And the one of the left click with a gun, asking the server for a shot.
         {
             let mut payloads = registrar.payload_handlers();
@@ -291,7 +291,9 @@ impl Hooks for ScGuns {
             )
             .expect("native block entity type");
         let _ = registrar.menu_part(MENU, bench::BenchMenu);
-        let blueprint_item = registrar.item_key(BLUEPRINT);
-        registrar.item_part(blueprint_item, blueprint::Blueprint);
+        for id in BLUEPRINTS {
+            let blueprint_item = registrar.item_key(id);
+            registrar.item_part(blueprint_item, blueprint::Blueprint);
+        }
     }
 }

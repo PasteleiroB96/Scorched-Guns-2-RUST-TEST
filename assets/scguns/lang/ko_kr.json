@@ -77,5 +77,12 @@
   "item.scguns.fencer_thumper": "Fencer Thumper",
   "scguns.desc.fencer_carabine": "Fencer & Sons가 설계한 레버 액션 머스킷입니다. 개머리판 안에 내장된 탄창 덕분에 개척자들이 선호했습니다.",
   "scguns.desc.fencer_thumper": "A revolving pump action blunderbuss conversion, this prototype paved the path for future shotgun technology.",
-  "subtitle.scguns.bolt_pull": "볼트 당김"
+  "subtitle.scguns.bolt_pull": "볼트 당김",
+  "item.scguns.frontier_blueprint": "프론티어 청사진",
+  "item.scguns.pax": "팍스",
+  "item.scguns.winnie": "위니",
+  "item.scguns.winnie_millend": "Winnie Millend",
+  "scguns.desc.pax": "개척지를 길들인 리볼버. 신뢰할 수 있고 다재다능하며 올바른 손에 있으면 치명적입니다.",
+  "scguns.desc.winnie": "컴팩트한 레버액션 완벽. 빠른 사격을 할 수 있을 만큼 빠르고, 정밀한 작업을 할 수 있을 만큼 정확합니다.",
+  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges."
 }

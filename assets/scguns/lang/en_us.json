@@ -77,5 +77,12 @@
   "item.scguns.fencer_thumper": "Fencer Thumper",
   "scguns.desc.fencer_carabine": "A lever action musket designed by Fencer & Sons. With a internal magazine built into its stock, it was a favorite among frontiersmen.",
   "scguns.desc.fencer_thumper": "A revolving pump action blunderbuss conversion, this prototype paved the path for future shotgun technology.",
-  "subtitle.scguns.bolt_pull": "Bolt Pull"
+  "subtitle.scguns.bolt_pull": "Bolt Pull",
+  "item.scguns.frontier_blueprint": "Frontier Blueprint",
+  "item.scguns.pax": "Pax",
+  "item.scguns.winnie": "Winnie",
+  "item.scguns.winnie_millend": "Winnie Millend",
+  "scguns.desc.pax": "The revolver that tamed the frontier. Reliable, versatile, and deadly in the right hands.",
+  "scguns.desc.winnie": "Compact lever action perfection. Fast enough for quick fire, accurate enough for precision work.",
+  "scguns.desc.winnie_millend": "Chambered in a higher caliber for big game hunting. The extended barrel improved accuracy at longer ranges."
 }
