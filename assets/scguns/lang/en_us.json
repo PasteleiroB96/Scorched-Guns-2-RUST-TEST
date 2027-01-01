@@ -96,5 +96,12 @@
   "item.scguns.blank_mold": "Blank Mold",
   "item.scguns.small_casing_mold": "Small Casing Mold",
   "item.scguns.medium_casing_mold": "Medium Casing Mold",
-  "item.scguns.gun_parts_mold": "Gun Parts Mold"
+  "item.scguns.gun_parts_mold": "Gun Parts Mold",
+  "jei_horizon.info.scguns.small_copper_casing": "Made in the Mechanical Press: 1 Copper Ingot, with the Small Casing Mold, makes 14.",
+  "jei_horizon.info.scguns.medium_copper_casing": "Made in the Mechanical Press: 1 Copper Ingot, with the Medium Casing Mold, makes 10.",
+  "jei_horizon.info.scguns.gun_parts": "Made in the Mechanical Press: 1 Block of Iron, with the Gun Parts Mold, makes 2.",
+  "jei_horizon.info.scguns.compact_copper_round": "Made in the Mechanical Press: Small Copper Casing + Gunpowder Dust + Iron Nugget makes 1.",
+  "jei_horizon.info.scguns.standard_copper_round": "Made in the Mechanical Press: Medium Copper Casing + Gunpowder Dust + Iron Nugget makes 1.",
+  "jei_horizon.info.scguns.shotgun_shell": "Made in the Mechanical Press: Small Copper Casing + Paper + Buckshot makes 1.",
+  "jei_horizon.info.scguns.mechanical_press": "Burns furnace fuel. The ? button on its screen shows all its recipes."
 }

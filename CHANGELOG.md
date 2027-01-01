@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6.1
+
+- Recipe button (`?`) on the Mechanical Press screen, showing its recipes.
+- Information pages for the recipe viewer Jei (`jei_horizon`) on the press and what it makes.
+
 ## 1.6.0
 
 - Mechanical Press: burns furnace fuel to make gun parts, copper casings, copper rounds and shotgun shells, with the original amounts and times.

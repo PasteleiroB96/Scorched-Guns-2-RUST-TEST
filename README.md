@@ -2,7 +2,7 @@
 
 A port (by now closer to a remake) of **Scorched Guns 2** to **Horizon** (Minecraft Rust Edition, Minecraft 26.4.1).
 
-**Version 1.6.0: the Antique tier, the Frontier guns and the Mechanical Press.**
+**Version 1.6.1: the Antique tier, the Frontier guns and the Mechanical Press.**
 
 ## Features
 
@@ -72,7 +72,7 @@ The Gun Bench recipes and blueprint pages of the built-in guns are in code (`src
 
 Bullet by bullet reload: list in `reload_inserts` the ticks, inside a loop of `reload` ticks, where one round goes in (for example `"reload": 25, "reload_inserts": [8, 18]`). `reload_start` is the time before the loop and `insert_sound` the sound of each round.
 
-The Mechanical Press (`src/press.rs`) holds its own recipe list; it burns furnace fuel.
+The Mechanical Press burns furnace fuel. Code: `src/press.rs` (the machine), `src/press_recipes.rs` (its recipes), `src/press_screen.rs` (the recipe panel).
 
 ## Add ammo
 

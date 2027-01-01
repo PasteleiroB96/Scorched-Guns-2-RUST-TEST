@@ -1,6 +1,8 @@
 // The Mechanical Press: its slots, recipes, burning and pressing on the server, and its screen.
-// Linked to: lib (registration), data/scguns/horizon/menu/mechanical_press.json (6 slots, 5 data slots).
+// Linked to: press_recipes (what it makes), press_screen (the recipe panel), lib (registration), data/scguns/horizon/menu/mechanical_press.json (6 slots, 5 data slots).
 
+use crate::press_recipes::{PressRecipe, RECIPES};
+use crate::press_screen;
 use mod_api::*;
 
 pub const PRESS: &str = "scguns:mechanical_press";
@@ -26,25 +28,6 @@ const PROGRESS: usize = 2;
 const TOTAL: usize = 3;
 const RECIPE: usize = 4;
 const DATA: usize = 5;
-
-struct PressRecipe {
-    mold: Option<&'static str>,
-    // One item of each, in any input slot.
-    inputs: &'static [&'static str],
-    result: &'static str,
-    count: u32,
-    time: i32,
-}
-
-// From the original mod's `mech_press` recipes: same results, amounts and times.
-static RECIPES: &[PressRecipe] = &[
-    PressRecipe { mold: Some("scguns:gun_parts_mold"), inputs: &["minecraft:iron_block"], result: "scguns:gun_parts", count: 2, time: 300 },
-    PressRecipe { mold: Some("scguns:small_casing_mold"), inputs: &["minecraft:copper_ingot"], result: "scguns:small_copper_casing", count: 14, time: 50 },
-    PressRecipe { mold: Some("scguns:medium_casing_mold"), inputs: &["minecraft:copper_ingot"], result: "scguns:medium_copper_casing", count: 10, time: 50 },
-    PressRecipe { mold: None, inputs: &["scguns:small_copper_casing", "scguns:gunpowder_dust", "minecraft:iron_nugget"], result: "scguns:compact_copper_round", count: 1, time: 15 },
-    PressRecipe { mold: None, inputs: &["scguns:medium_copper_casing", "scguns:gunpowder_dust", "minecraft:iron_nugget"], result: "scguns:standard_copper_round", count: 1, time: 15 },
-    PressRecipe { mold: None, inputs: &["scguns:small_copper_casing", "minecraft:paper", "scguns:buckshot"], result: "scguns:shotgun_shell", count: 1, time: 15 },
-];
 
 const MOLDS: [&str; 3] = [
     "scguns:gun_parts_mold",
@@ -205,7 +188,7 @@ impl BlockEntityPart for Press {
     }
 
     // The original mod's picture: the panel, then the flame (fuel left) and the arrow (progress).
-    fn screen_draw(&self, _: &dyn ClientHost, event: &mut ScreenDrawEvent<'_>) {
+    fn screen_draw(&self, host: &dyn ClientHost, event: &mut ScreenDrawEvent<'_>) {
         const GUI: &str = "scguns:gui/mechanical_press_gui";
         let [x, y] = event.origin;
         let _ = event
@@ -229,6 +212,16 @@ impl BlockEntityPart for Press {
                 .draw
                 .sprite(GUI, [176.0, 15.0, w, 17.0], [x + 84.0, y + 26.0, w, 17.0], None);
         }
+        press_screen::draw(host, event);
+    }
+
+    // The recipe button and its panel live in press_screen.
+    fn screen_click(&self, _: &dyn ClientHost, event: &mut ScreenClickEvent<'_>) -> Option<i32> {
+        press_screen::click(event.at)
+    }
+
+    fn screen_tooltip(&self, host: &dyn ClientHost, event: &mut ScreenTooltipEvent<'_>) {
+        press_screen::tooltip(host, event.at, event.lines);
     }
 }
 
