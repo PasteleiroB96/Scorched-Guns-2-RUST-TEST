@@ -582,11 +582,17 @@ fn draw_off_gun(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -> b
     let other_hand = animation::OtherHand {
         item: main.as_ref(),
         swing: 0.0,
-        right: true,
+        right: !left_handed,
     };
-    animation::draw_model(
+    let model = if left_handed {
+        gun.clone()
+    } else {
+        format!("{gun}{}", animation::MIRROR)
+    };
+    animation::use_hand(1);
+    let drawn = animation::draw_model(
         &mut *event.draw,
-        &format!("{gun}{}", animation::MIRROR),
+        &model,
         translation,
         rotation,
         side,
@@ -594,7 +600,9 @@ fn draw_off_gun(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -> b
         partial,
         host.local_player_arm_skin(),
         other_hand,
-    )
+    );
+    animation::use_hand(0);
+    drawn
 }
 
 pub fn render_hand(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -> Flow {
@@ -651,7 +659,7 @@ pub fn render_hand(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -
     let other_hand = animation::OtherHand {
         item: carried.as_ref(),
         swing: event.render.swing.max(off_swing),
-        right: false,
+        right: host.gui_options().main_hand_left,
     };
     let is_aiming = aiming(host).is_some();
     let left_handed = host.gui_options().main_hand_left;
@@ -676,9 +684,15 @@ pub fn render_hand(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -
         }
         let side = if left_handed { -1.0 } else { 1.0 };
         let equip = event.render.equip;
+        // Left handed: the whole gun in a mirror, so that each arm comes from its own side.
+        let model = if left_handed {
+            format!("{gun}{}", animation::MIRROR)
+        } else {
+            gun.clone()
+        };
         if animation::draw_model(
             &mut *event.draw,
-            &gun,
+            &model,
             translation,
             rotation,
             side,

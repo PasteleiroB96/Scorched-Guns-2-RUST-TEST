@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.4
+
+- Left handed players see the guns mirrored, so the reloading arm comes from the right side.
+
 ## 1.7.3
 
 - Sounds after a shot only play while the gun is still held.

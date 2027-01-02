@@ -256,7 +256,7 @@ static CLIPS: RwLock<BTreeMap<String, BTreeMap<String, Clip>>> = RwLock::new(BTr
 static CLIP_PLAY: Mutex<[Option<ClipPlay>; 2]> = Mutex::new([None, None]);
 // The hand that `play_clip` and `flash` are about.
 static HAND: AtomicUsize = AtomicUsize::new(0);
-// Suffix of the name of a gun's mirrored model, drawn in the off hand.
+// Suffix of the name of a gun's mirrored model: the second pistol, or the main gun of a left handed player.
 pub const MIRROR: &str = "#off";
 
 pub fn use_hand(hand: usize) {
@@ -895,7 +895,7 @@ pub fn has_model(gun: &str) -> bool {
 pub struct OtherHand<'a> {
     pub item: Option<&'a ItemStack>,
     pub swing: f32,
-    // The item is the right hand's (the mirrored off hand gun is reloading and takes the main hand item).
+    // The item is the right hand's (a mirrored gun is reloading, so its free hand is the right one).
     pub right: bool,
 }
 
@@ -923,11 +923,12 @@ pub fn draw_model(
     let Some(model) = models.get(gun) else {
         return false;
     };
-    // A mirrored model plays the gun's own clips, mirrored.
-    let (gun, hand) = match gun.strip_suffix(MIRROR) {
-        Some(gun) => (gun, 1),
-        None => (gun, 0),
+    // A mirrored model plays the gun's own clips, mirrored. Which hand it is comes from `use_hand`.
+    let (gun, mirrored) = match gun.strip_suffix(MIRROR) {
+        Some(gun) => (gun, true),
+        None => (gun, false),
     };
+    let hand = HAND.load(AtomicOrdering::Relaxed);
     draw.push();
     draw.translate(translation);
     draw.rotate_about([1.0, 0.0, 0.0], rotation[0], [0.0, 0.0, 0.0]);
@@ -939,7 +940,7 @@ pub fn draw_model(
     // The poses borrow the bone names of the loaded clips, so nothing is copied each frame.
     let clips = CLIPS.read_guard();
     let mut poses = current_poses(clips.get(gun), gun, hand, partial);
-    if hand == 1 {
+    if mirrored {
         for pose in poses.values_mut() {
             pose.position[0] = -pose.position[0];
             pose.rotation[1] = -pose.rotation[1];
@@ -955,9 +956,9 @@ pub fn draw_model(
             for &root in &model.roots {
                 at_bone(draw, model, &poses, root, name, &mut |draw, bone| {
                     // Mirrored, each arm becomes the other one.
-                    let left = name.starts_with("left") != (hand == 1);
+                    let left = name.starts_with("left") != mirrored;
                     let mut pivot = *pivot;
-                    if hand == 1 {
+                    if mirrored {
                         pivot[0] = -pivot[0];
                     }
                     // The arm that reloads (the original left one, on either side) brings what the other hand holds.
