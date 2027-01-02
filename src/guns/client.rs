@@ -179,6 +179,9 @@ pub(super) fn start_reload_clip(host: &dyn ClientHost) {
     }
 }
 
+// The selected slot plus 1 on the previous tick.
+static LAST_SLOT: AtomicU32 = AtomicU32::new(0);
+
 fn selected(host: &dyn ClientHost) -> u32 {
     host.local_player()
         .and_then(|player| player.selected_slot(host))
@@ -187,6 +190,11 @@ fn selected(host: &dyn ClientHost) -> u32 {
 
 // Asks for the reload of the second pistol once the first one's animation has ended. Switching items gives up.
 fn follow_reload(host: &mut dyn ClientHost) {
+    // Another slot: the server cancels the reload, so neither hand goes on showing it.
+    let slot = selected(host) + 1;
+    if LAST_SLOT.swap(slot, AtomicOrdering::Relaxed) != slot {
+        animation::stop_reloads();
+    }
     animation::settle_reloads();
     let waiting = dual::FOLLOW.load(AtomicOrdering::Relaxed);
     if waiting == 0 {

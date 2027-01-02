@@ -8,6 +8,8 @@ pub(super) struct Reload {
     pub(super) player: u128,
     pub(super) gun: Arc<Gun>,
     pub(super) slot: usize,
+    // The selected slot when it started: changing it cancels the reload, of either hand.
+    pub(super) main_slot: usize,
     pub(super) left: i32,
     pub(super) elapsed: i32,
     // Bullet by bullet: rounds already put in and rounds this reload will put in (0 for a whole magazine).
@@ -119,6 +121,7 @@ fn start_reload_hand(host: &mut dyn ServerHost, player: PlayerRef, off: bool) ->
         player: uuid,
         gun: gun.clone(),
         slot,
+        main_slot: player.selected_slot(host)?,
         left: ticks,
         elapsed: 0,
         inserted: 0,
@@ -173,13 +176,12 @@ pub(super) fn reload_step(host: &mut dyn ServerHost, reload: &mut Reload) -> boo
     let Some(player) = host.player(reload.player) else {
         return false;
     };
-    let off = reload.slot == dual::OFF_SLOT;
     let same_gun = host
         .living(player.entity())
         .and_then(|living| living.hand_item(host, hand_of(reload.slot)))
         .and_then(|held| gun_for(host, &held))
         .is_some_and(|gun| gun.id == reload.gun.id);
-    if !same_gun || (!off && player.selected_slot(host) != Some(reload.slot)) {
+    if !same_gun || player.selected_slot(host) != Some(reload.main_slot) {
         let _ = player.remove_item_cooldown(host, &reload.gun.id);
         return false;
     }

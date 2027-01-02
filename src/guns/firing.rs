@@ -353,7 +353,8 @@ pub(super) fn shoot(host: &mut dyn ServerHost, player: PlayerRef, aiming: bool) 
     // The shooter already heard it on the click.
     let (name, volume) = (gun.sounds.fire(), gun.sounds.fire_volume());
     cue(host, player.entity(), name, volume, 1.0, effects::SHOT_RANGE, true);
-    queue_shot_sounds(player.uuid(), &gun);
+    let selected = player.selected_slot(host).unwrap_or(0);
+    queue_shot_sounds(player.uuid(), &gun, off, selected);
     // The first stretch happens now, without waiting for the end of the tick.
     let (mut mine, others): (Vec<Bullet>, Vec<Bullet>) = std::mem::take(&mut *BULLETS.guard())
         .into_iter()
@@ -416,12 +417,16 @@ pub(super) struct PendingSound {
     pub(super) name: String,
     pub(super) volume: f32,
     pub(super) pitch: f32,
+    // The gun that fired and where it was: the sound only plays while it is still there.
+    pub(super) gun: String,
+    pub(super) off: bool,
+    pub(super) slot: usize,
 }
 
 pub(super) static PENDING_SOUNDS: Mutex<Vec<PendingSound>> = Mutex::new(Vec::new());
 
 // Queues the after-shot sounds, each with its remaining ticks.
-pub(super) fn queue_shot_sounds(player: u128, gun: &Gun) {
+pub(super) fn queue_shot_sounds(player: u128, gun: &Gun, off: bool, slot: usize) {
     if gun.sounds.shot.is_empty() {
         return;
     }
@@ -433,6 +438,9 @@ pub(super) fn queue_shot_sounds(player: u128, gun: &Gun) {
             name: cue.name.clone(),
             volume: cue.volume,
             pitch: cue.pitch,
+            gun: gun.id.clone(),
+            off,
+            slot,
         }));
 }
 
@@ -443,6 +451,10 @@ pub(super) fn tick_shot_sounds(host: &mut dyn ServerHost) {
         return;
     }
     pending.retain_mut(|sound_left| {
+        // Put away (or the player left): dropped for good, even if the gun comes back.
+        if !still_held(host, sound_left) {
+            return false;
+        }
         sound_left.left -= 1;
         if sound_left.left > 0 {
             return true;
@@ -459,6 +471,22 @@ pub(super) fn tick_shot_sounds(host: &mut dyn ServerHost) {
         false
     });
     PENDING_SOUNDS.guard().extend(pending);
+}
+
+// Whether the gun of a queued sound is still in its hand. A main hand gun must also be in the same slot, so
+// that swapping to another gun of the same kind counts as putting it away.
+fn still_held(host: &mut dyn ServerHost, sound_left: &PendingSound) -> bool {
+    let Some(player) = host.player(sound_left.player) else {
+        return false;
+    };
+    if !sound_left.off && player.selected_slot(host) != Some(sound_left.slot) {
+        return false;
+    }
+    let hand = if sound_left.off { Hand::Off } else { Hand::Main };
+    host.living(player.entity())
+        .and_then(|living| living.hand_item(host, hand))
+        .and_then(|held| gun_for(host, &held))
+        .is_some_and(|gun| gun.id == sound_left.gun)
 }
 
 pub(super) static SHOTS: AtomicU64 = AtomicU64::new(0);

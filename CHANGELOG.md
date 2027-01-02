@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.3
+
+- Sounds after a shot only play while the gun is still held.
+- Changing the selected slot now also cancels the reload of the off hand pistol.
+
 ## 1.7.2
 
 - Fixed both pistols disappearing when the second one started reloading: it now waits for the first animation to end.
