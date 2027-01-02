@@ -259,6 +259,17 @@ static HAND: AtomicUsize = AtomicUsize::new(0);
 // Suffix of the name of a gun's mirrored model: the second pistol, or the main gun of a left handed player.
 pub const MIRROR: &str = "#off";
 
+// What `draw_model` draws: everything, only the gun or only the arms (a left handed reload takes each from a
+// different model).
+static PART: AtomicUsize = AtomicUsize::new(ALL);
+pub const ALL: usize = 0;
+pub const GUN_ONLY: usize = 1;
+pub const ARMS_ONLY: usize = 2;
+
+pub fn use_part(part: usize) {
+    PART.store(part, AtomicOrdering::Relaxed);
+}
+
 pub fn use_hand(hand: usize) {
     HAND.store(hand.min(1), AtomicOrdering::Relaxed);
 }
@@ -947,11 +958,14 @@ pub fn draw_model(
             pose.rotation[2] = -pose.rotation[2];
         }
     }
-    let mut drew = false;
-    for &root in &model.roots {
-        drew |= draw_bone(draw, model, &poses, root);
+    let part = PART.load(AtomicOrdering::Relaxed);
+    let mut drew = part == ARMS_ONLY;
+    if part != ARMS_ONLY {
+        for &root in &model.roots {
+            drew |= draw_bone(draw, model, &poses, root);
+        }
     }
-    if let Some((sprite, slim)) = skin {
+    if let Some((sprite, slim)) = skin.filter(|_| part != GUN_ONLY) {
         for (name, pivot) in &model.arms {
             for &root in &model.roots {
                 at_bone(draw, model, &poses, root, name, &mut |draw, bone| {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.5
+
+- Left handed reloads show the gun unmirrored, with the arms still mirrored.
+
 ## 1.7.4
 
 - Left handed players see the guns mirrored, so the reloading arm comes from the right side.

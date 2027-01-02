@@ -684,23 +684,38 @@ pub fn render_hand(host: &dyn ClientHost, event: &mut RenderHandEvent<'_, '_>) -
         }
         let side = if left_handed { -1.0 } else { 1.0 };
         let equip = event.render.equip;
-        // Left handed: the whole gun in a mirror, so that each arm comes from its own side.
-        let model = if left_handed {
-            format!("{gun}{}", animation::MIRROR)
-        } else {
-            gun.clone()
+        // Left handed: the whole gun in a mirror, so that each arm comes from its own side. While reloading,
+        // only the arms stay mirrored: the gun itself shows as it is.
+        let mirrored = format!("{gun}{}", animation::MIRROR);
+        let reloading = left_handed && animation::reload_playing(0, &gun);
+        let mut draw = |model: &str, part: usize| {
+            animation::use_part(part);
+            let drawn = animation::draw_model(
+                &mut *event.draw,
+                model,
+                translation,
+                rotation,
+                side,
+                equip,
+                partial,
+                host.local_player_arm_skin(),
+                other_hand,
+            );
+            animation::use_part(animation::ALL);
+            drawn
         };
-        if animation::draw_model(
-            &mut *event.draw,
-            &model,
-            translation,
-            rotation,
-            side,
-            equip,
-            partial,
-            host.local_player_arm_skin(),
-            other_hand,
-        ) {
+        let drawn = if reloading {
+            let gun_drawn = draw(&gun, animation::GUN_ONLY);
+            if gun_drawn {
+                draw(&mirrored, animation::ARMS_ONLY);
+            }
+            gun_drawn
+        } else if left_handed {
+            draw(&mirrored, animation::ALL)
+        } else {
+            draw(&gun, animation::ALL)
+        };
+        if drawn {
             return Flow::Cancel;
         }
     }
