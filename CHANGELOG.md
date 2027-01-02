@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.7.2
+
+- Fixed both pistols disappearing when the second one started reloading: it now waits for the first animation to end.
+
 ## 1.7.1
 
 - While a gun reloads, the reloading hand takes what the other hand holds (an item or the second pistol) instead of showing a third hand.

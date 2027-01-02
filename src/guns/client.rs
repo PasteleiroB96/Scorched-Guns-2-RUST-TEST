@@ -160,13 +160,14 @@ pub(super) fn start_reload_clip(host: &dyn ClientHost) {
     let gun = if off {
         dual::client_off_gun(host)
     } else {
-        // With two pistols, ask for the other one when this reload is over.
+        // With two pistols, the other one is asked for when this animation is over.
         if dual::client_off_gun(host).is_some() {
-            let wait = ticks.unsigned_abs() + if ticks < 0 { 20 } else { 3 };
-            dual::FOLLOW.store(wait, AtomicOrdering::Relaxed);
+            dual::FOLLOW.store(selected(host) + 1, AtomicOrdering::Relaxed);
         }
         held_gun(host)
     };
+    // Only one reload shows at a time: two would hide both guns.
+    animation::stop_reloads();
     if let Some(gun) = gun {
         animation::use_hand(usize::from(off));
         if ticks < 0 {
@@ -178,17 +179,37 @@ pub(super) fn start_reload_clip(host: &dyn ClientHost) {
     }
 }
 
-// Counts down to the reload of the second pistol.
+fn selected(host: &dyn ClientHost) -> u32 {
+    host.local_player()
+        .and_then(|player| player.selected_slot(host))
+        .map_or(0, |slot| slot as u32)
+}
+
+// Asks for the reload of the second pistol once the first one's animation has ended. Switching items gives up.
 fn follow_reload(host: &mut dyn ClientHost) {
-    let left = dual::FOLLOW.load(AtomicOrdering::Relaxed);
-    if left == 0 {
+    animation::settle_reloads();
+    let waiting = dual::FOLLOW.load(AtomicOrdering::Relaxed);
+    if waiting == 0 {
         return;
     }
-    dual::FOLLOW.store(left - 1, AtomicOrdering::Relaxed);
-    if left == 1 && dual::client_off_gun(host).is_some() {
-        if let Some(token) = RELOAD.guard().as_ref() {
-            let _ = token.send(host, &VarInt(0));
-        }
+    let gun = held_gun(host).filter(|_| waiting == selected(host) + 1);
+    let Some(gun) = gun.filter(|_| dual::client_off_gun(host).is_some()) else {
+        dual::FOLLOW.store(0, AtomicOrdering::Relaxed);
+        return;
+    };
+    if animation::reload_playing(0, &gun) {
+        // A couple of ticks more, so the server is surely done too.
+        dual::GRACE.store(2, AtomicOrdering::Relaxed);
+        return;
+    }
+    let grace = dual::GRACE.load(AtomicOrdering::Relaxed);
+    if grace > 0 {
+        dual::GRACE.store(grace - 1, AtomicOrdering::Relaxed);
+        return;
+    }
+    dual::FOLLOW.store(0, AtomicOrdering::Relaxed);
+    if let Some(token) = RELOAD.guard().as_ref() {
+        let _ = token.send(host, &VarInt(0));
     }
 }
 

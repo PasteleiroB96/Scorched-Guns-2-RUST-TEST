@@ -531,6 +531,29 @@ pub fn play_clip(gun: &str, name: &str, ticks: Option<f32>) -> bool {
     true
 }
 
+// Every tick: moves the reloads along and ends the finished ones, even when no gun is being drawn (third
+// person), so that "is it still reloading" can be trusted.
+pub fn settle_reloads() {
+    let clips = CLIPS.read_guard();
+    let at = now(0.0);
+    for slot in CLIP_PLAY.guard().iter_mut() {
+        let Some(play) = slot.as_mut().filter(|play| play.name.starts_with("reload")) else {
+            continue;
+        };
+        let Some(clips) = clips.get(&play.gun) else {
+            continue;
+        };
+        advance(play, clips, at);
+        let last = play.name == "reload" || play.name == "reload_stop";
+        let over = clips
+            .get(&play.name)
+            .is_none_or(|clip| (at - play.start).max(0.0) / 20.0 * play.speed >= clip.length);
+        if last && over {
+            *slot = None;
+        }
+    }
+}
+
 // Whether the reload of `gun` is playing in that hand (0: main, 1: the second pistol).
 pub fn reload_playing(hand: usize, gun: &str) -> bool {
     CLIP_PLAY.guard()[hand.min(1)]

@@ -8,9 +8,11 @@ use super::*;
 pub(super) static LAST_OFF: Mutex<Vec<u128>> = Mutex::new(Vec::new());
 // Client: whether the server says both hands hold pistols that go together.
 pub(super) static DUAL: AtomicBool = AtomicBool::new(false);
-// Client: hand of the confirmed shot (1: off hand) and ticks until asking to reload the other gun.
+// Client: hand of the confirmed shot (1: off hand). `FOLLOW` is not 0 while the other gun waits for the first
+// one to finish reloading (it holds the selected slot plus 1), and `GRACE` are the ticks after it finished.
 pub(super) static SHOT_HAND: AtomicUsize = AtomicUsize::new(0);
 pub(super) static FOLLOW: AtomicU32 = AtomicU32::new(0);
+pub(super) static GRACE: AtomicU32 = AtomicU32::new(0);
 
 // Added to the "reload started" number when it is about the off hand gun.
 pub(super) const OFF_RELOAD: i32 = 100_000;
